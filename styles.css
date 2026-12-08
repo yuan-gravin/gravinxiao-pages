@@ -144,3 +144,7 @@
 }
 
 .home-work .lead-work h3{max-width:26ch;text-wrap:balance}
+
+/* Keep the reading pages in the same paper and ink palette as the portfolio. */
+:root{--paper:#f8f7f3;--ink:#24241f;--muted:#5f6259;--rule:#d6d6cb;--soft:#eaece5;--accent:#28523f}
+.reading-line{display:none!important}

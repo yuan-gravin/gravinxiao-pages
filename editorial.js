@@ -15,8 +15,6 @@
         for (const c of cards) c.hidden = category !== 'all' && c.dataset.category !== category;
         const visible = cards.filter(c => !c.hidden).length;
         count.textContent = lang === 'en' ? visible + ' works shown' : '显示 ' + visible + ' 项作品';
-        grid.classList.remove('atlas-shift');
-        requestAnimationFrame(() => grid.classList.add('atlas-shift'));
       });
     }
   }
@@ -34,27 +32,11 @@
       requestAnimationFrame(() => requestAnimationFrame(() => selected.classList.add('moved')));
     }));
   }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(entries => {
-      for (const item of entries) {
-        if (!item.isIntersecting) continue;
-        if (!reduced.matches) item.target.classList.add('motion-seen');
-        obs.unobserve(item.target);
-      }
-    }, {threshold: .25});
-    document.querySelectorAll('.chapter-head,.market-board,.field-photograph').forEach(x => obs.observe(x));
-  }
-  const progress = document.querySelector('.folio-progress');
   const nav = [...document.querySelectorAll('.folio-nav nav a')];
   const chapters = nav.map(a => document.getElementById(a.hash.slice(1)));
   let queued = false;
   function update() {
     queued = false;
-    if (progress && !reduced.matches) {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0) + ')';
-    }
     let n = -1;
     chapters.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= innerHeight * .34) n = i; });
     nav.forEach((a, i) => {
