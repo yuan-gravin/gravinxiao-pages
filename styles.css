@@ -146,5 +146,25 @@
 .home-work .lead-work h3{max-width:26ch;text-wrap:balance}
 
 /* Keep the reading pages in the same paper and ink palette as the portfolio. */
-:root{--paper:#f8f7f3;--ink:#24241f;--muted:#5f6259;--rule:#d6d6cb;--soft:#eaece5;--accent:#28523f}
+:root{--paper:#F7F4EE;--ink:#1B1917;--secondary:#4A453F;--muted:#665F57;--rule:#D6CEC2;--soft:#EFEAE0;--accent:#7D2430;--accent-hover:#5E1923;--serif:"Newsreader","Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;--body:"Plus Jakarta Sans","Noto Sans SC","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+:lang(zh-CN){--serif:"Noto Serif SC","Songti SC","Source Han Serif SC",STSong,serif;--body:"Noto Sans SC","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif}
 .reading-line{display:none!important}
+.skip{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:.65rem 1rem}
+.top a,.pad a,.footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.top nav a,.lang{justify-content:center;padding-inline:.3rem}
+.wordmark{justify-content:flex-start}
+@media(max-width:690px){
+  .studio .top{grid-template-columns:minmax(0,1fr) auto;gap:0 .5rem;padding:.35rem 0}
+  .studio .top .wordmark{grid-column:1;grid-row:1;justify-self:start}
+  .studio .top .lang{grid-column:2;grid-row:1;border-left:0;padding-left:.35rem;justify-self:end}
+  .studio .top nav{grid-column:1/-1;grid-row:2;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .3rem;justify-self:stretch}
+  .studio .top nav a{font-size:.76rem;justify-content:flex-start;padding-inline:.15rem;white-space:nowrap}
+}
+.notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0 2.5rem}
+.notes-card{border-top:2px solid var(--ink);padding-top:.9rem;display:flex;flex-direction:column;gap:.45rem}
+.notes-card h2{font-size:1.22rem;margin:0}
+.notes-card p{color:var(--muted);font-size:.94rem;margin:0}
+.notes-entry{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.25rem 0;margin:1.5rem 0 2rem}
+.notes-entry h2{font-size:clamp(1.35rem,2.15vw,1.85rem);margin:.35rem 0 .45rem}
+.notes-entry p{color:var(--secondary);max-width:65ch}
+@media(max-width:740px){.notes-grid{grid-template-columns:1fr}}
