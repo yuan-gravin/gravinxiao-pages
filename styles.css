@@ -81,3 +81,66 @@
  .home-nav{grid-template-columns:auto auto 1fr;gap:clamp(.8rem,3vw,1.8rem)}
  .home-nav nav{justify-self:end}
 }
+
+/* Portfolio refresh: each spread has one focal point; no gated entrances. */
+.home{--home-paper:#f7f4ed;--home-tint:#eee4d8;--home-rule:#cbb8a8}
+.home .wrap{width:min(65rem,calc(100% - clamp(2rem,7vw,6rem)))}
+.home-nav{min-height:4.05rem}
+.home-hero{grid-template-columns:minmax(0,1fr) clamp(10rem,23vw,14.6rem);gap:clamp(1.25rem,6vw,5rem);align-items:center;padding:clamp(1.8rem,4.2vw,3rem) 0}
+.home h1,.home:lang(zh-CN) h1{font-size:clamp(3.4rem,8.1vw,6.15rem);margin:.38rem 0 .53rem}
+.home-lede{margin:.3rem 0 .55rem;color:var(--home-dark)}
+.home:lang(en) .home-lede{font-style:normal;text-wrap:balance}
+.hero-break{display:none}
+.home-bio{max-width:57ch;text-wrap:pretty}
+.hero-actions{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-top:1.03rem}
+.hero-actions a{min-height:2.75rem;display:inline-flex;align-items:center;font-size:.9375rem;font-weight:720}
+.hero-action{padding:0 .9rem;background:var(--accent);color:white;text-decoration:none;border-radius:2px;transition:background-color .18s,transform .18s}
+.hero-action:hover{background:#68202a;transform:translateY(-2px)}.hero-action:active{transform:translateY(0)}
+.hero-contact{padding-inline:.15rem;text-underline-offset:.28rem}
+.home-portrait{padding:.34rem;background:#fffbf4;box-shadow:.27rem .27rem 0 #d9c9b8;overflow:hidden;transform:rotate(-1.4deg)}
+.home-portrait img{transition:transform .44s cubic-bezier(.2,.8,.3,1)}
+@media(hover:hover){.home-portrait:hover img,.field-note:hover img{transform:scale(1.025)}}
+.home-hero[data-enter] h1{animation:index-arrival .48s cubic-bezier(.22,.61,.36,1) both}
+@keyframes index-arrival{from{transform:translateY(8px)}to{transform:translateY(0)}}
+.home-work{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0 clamp(1rem,3vw,2.15rem)}
+.lead-work{justify-content:center}
+.home-chart text{fill:currentColor;font:600 .65rem var(--body)}
+.home-measure{font-size:clamp(1.32rem,3.2vw,2.58rem)}
+.home-cash{border-top:1px solid var(--home-rule);padding-top:.65rem;display:flex;gap:.75rem;align-items:center}
+.home-cash strong{font:600 clamp(1.34rem,2.8vw,1.95rem)/1 Georgia,serif;color:var(--accent);white-space:nowrap}
+.home-cash span{line-height:1.35;font-size:.89rem}.home-cash b{font-weight:680}
+.home-work .lead-work h3{font-size:clamp(1.4rem,3vw,2.25rem)!important;max-width:22ch}
+.home-work .lead-work h3 a,.home-work .home-note h3 a{transition:text-decoration-color .18s,color .18s}
+.home-work .lead-work h3 a:hover,.home-work .home-note h3 a:hover{text-decoration-color:currentColor}
+.home-secondary .field-note:has(.field-thumb){grid-template-columns:minmax(0,1fr) clamp(5.8rem,12vw,9rem)}
+.field-thumb{aspect-ratio:4/3;transition:transform .36s cubic-bezier(.2,.8,.3,1)}
+.mini-role{display:block}
+.home-jobs h3{margin:.21rem 0 .31rem}
+@media(max-width:740px){.home-work{grid-template-columns:1fr;gap:.64rem}}
+@media(max-width:490px){
+  .home-hero{grid-template-columns:minmax(0,1fr) clamp(4.3rem,21vw,5.6rem);gap:.34rem .85rem;padding:1.25rem 0 1.25rem}
+  .home-hero h1,.home:lang(zh-CN) .home-hero h1{font-size:clamp(2.38rem,9.45vw,3.85rem);margin:.12rem 0 .18rem}
+  .home-portrait{padding:.22rem;box-shadow:.22rem .22rem 0 #d9c9b8}
+  .home-lede{font-size:1.23rem;margin:.22rem 0 .15rem}
+  .hero-actions{grid-column:1/-1;margin:.45rem 0 0}
+  .home-work .lead-work h3{max-width:unset}
+  .home-secondary .field-note:has(.field-thumb){grid-template-columns:minmax(0,1fr) clamp(4.85rem,25vw,6.9rem)}
+}
+
+/* QA pass: large case hit areas without extra tab stops. */
+.case-hit{position:relative}
+.case-hit h3 a::after{position:absolute;inset:0;content:"";border-radius:2px}
+.case-hit h3 a:focus-visible{outline:none}
+.case-hit h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px}
+.case-hit:focus-within h3 a{text-decoration-thickness:2px}
+@media(hover:hover){.case-hit:hover h3 a{color:var(--accent);text-decoration-thickness:2px}}
+.home .skip:focus{outline-offset:2px}
+@media(max-width:340px){.home-cash span{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.home-hero[data-enter] h1,.chart-draw{animation:none!important}}
+@media(max-width:420px){
+  .home-data{grid-template-columns:1fr}
+  .home-chart{display:none}
+  .home-measure{font-size:clamp(1.45rem,6.5vw,1.8rem)}
+}
+
+.home-work .lead-work h3{max-width:26ch;text-wrap:balance}
