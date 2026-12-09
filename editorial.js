@@ -29,45 +29,31 @@
     }
   }
 
-  // 2. 508056 REIT Q2/Q3 data board interactive state toggle
-  const interact = document.querySelector('.market-interact');
-  const quarters = [...document.querySelectorAll('[data-quarter]')];
-  const selected = document.querySelector('.market-selection');
-  const q2Rows = [...document.querySelectorAll('.bar-row.q2')];
-  const q3Rows = [...document.querySelectorAll('.bar-row.q3')];
-  if (interact && quarters.length && selected) {
-    interact.hidden = false;
-    const summary = lang === 'en'
-      ? {
-          q2: 'Q2 · 92.34% occupancy · RMB 72.45m distributable cash',
-          q3: 'Q3 · 85.57% occupancy · RMB 71.63m distributable cash',
-        }
-      : {
-          q2: 'Q2 · 出租率 92.34% · 可分配金额 7,244.53 万元',
-          q3: 'Q3 · 出租率 85.57% · 可分配金额 7,163.01 万元',
-        };
-    const applyQuarter = (q) => {
-      quarters.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.quarter === q)));
-      q2Rows.forEach((row) => {
-        row.dataset.active = String(q === 'q2');
-        row.dataset.dim = String(q !== 'q2');
-      });
-      q3Rows.forEach((row) => {
-        row.dataset.active = String(q === 'q3');
-        row.dataset.dim = String(q !== 'q3');
-      });
-      selected.textContent = summary[q];
-      if (!reducedMotion) {
-        selected.classList.remove('moved');
-        requestAnimationFrame(() => requestAnimationFrame(() => selected.classList.add('moved')));
+  const menu = document.querySelector('.folio-menu');
+  menu?.querySelector('nav').addEventListener('click', (event) => {
+    if (!event.target.closest('a[href^="#"]')) return;
+    menu.open = false;
+  });
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+
+  // Optional one-shot motion. Content stays visible while waiting to enter the viewport.
+  if (!reducedMotion && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+    const reveal = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+        entry.target.animate(
+          [{ opacity: 0.78, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 300, easing: 'ease-out' }
+        );
       }
-    };
-    quarters.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.getAttribute('aria-pressed') === 'true') return;
-        applyQuarter(btn.dataset.quarter);
-      });
-    });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach((element) => reveal.observe(element));
   }
 
   // 3a. Single restrained Wuyuan lead photo clip-path reveal on scroll
@@ -101,6 +87,9 @@
         activeIdx = i;
       }
     });
+    if (chapters.at(-1)?.getBoundingClientRect().bottom <= innerHeight + 1) {
+      activeIdx = chapters.length - 1;
+    }
     navLinks.forEach((link, i) => {
       if (i === activeIdx) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
