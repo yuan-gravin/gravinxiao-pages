@@ -173,3 +173,44 @@
 
 .prose h2:has(.co-logo){display:flex;align-items:center;gap:.75rem}
 .co-logo{width:40px;height:40px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:4px;flex:none}
+
+.honor-title-split{container-type:inline-size}
+.honor-title-split span{font-size:min(1em,6.25cqi)}
+
+/* Life and reading on the profile page */
+.about-life { border-top: 1px solid var(--rule); padding-top: 1.5rem; scroll-margin-top: 5rem; }
+.about-life h2 { font-size: clamp(1.65rem, 3.8vw, 2.5rem); margin-bottom: 0.9rem; }
+.about-life h3 { font-size: clamp(1.3rem, 2.8vw, 1.8rem); margin-bottom: 0.65rem; }
+.about-life h4 { font-size: 1rem; margin-bottom: 0.35rem; }
+.about-life-lead, .about-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.6rem; }
+.about-life-lead { align-items: start; }
+.about-life-lead p + p { margin-top: 0.7rem; }
+.about-life figure { margin: 0; }
+.about-life img { display: block; width: 100%; height: auto; }
+.about-life figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 0.35rem; }
+.about-reading, .about-photos { margin-top: 1.8rem; }
+.about-book-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.45rem; }
+.about-book-list article { border-top: 1px solid var(--rule); padding-top: 0.7rem; }
+
+:where(.about-life img, img[src$="/wuyuan-likeng.webp"]) {
+  --photo-edge: 5px;
+  mask-image:
+    linear-gradient(to right, transparent, black var(--photo-edge), black calc(100% - var(--photo-edge)), transparent),
+    linear-gradient(to bottom, transparent, black var(--photo-edge), black calc(100% - var(--photo-edge)), transparent);
+  mask-composite: intersect;
+}
+.photo-link {
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+  background: #f0ebe3;
+  border: 1px solid var(--rule);
+}
+.photo-link:hover { border-color: var(--accent); }
+.about-photo-grid { gap: 1rem clamp(0.6rem, 2vw, 1.3rem); }
+.about-photo-grid .photo-link { height: clamp(6rem, 26vw, 13rem); }
+.about-photo-grid img { height: 100%; min-height: 0; object-fit: contain; }
+.about-photo-portrait img { width: auto; max-width: 100%; }
+@media (max-width: 690px) {
+  .about-life-lead, .about-book-list { grid-template-columns: 1fr; }
+}

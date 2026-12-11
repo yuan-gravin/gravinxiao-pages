@@ -471,6 +471,29 @@ html[lang="zh-CN"] .chapter-head h2 {
 .workflow-reading { margin-top: 0.95rem; }
 .workflow-studies { margin-top: 0.65rem; }
 
+/* Education */
+.education-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem clamp(1.5rem, 4vw, 3rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.education-list li {
+  display: grid;
+  grid-template-columns: clamp(2.75rem, 5vw, 4rem) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+.education-list img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.education-list h3 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); margin: 0.2rem 0 0.35rem; }
+.education-list li p + p { margin-top: 0.3rem; }
+.education-program { font-weight: 600; }
+.education-list li > div > a { display: inline-block; margin-top: 0.5rem; }
+
 /* 508056 lead case */
 .reit-feature {
   display: grid;
@@ -777,6 +800,7 @@ html[lang="zh-CN"] .chapter-head h2 {
 @media (max-width: 820px) {
   .valuation-steps,
   .workflow-grid,
+  .education-list,
   .reit-feature,
   .field-reports,
   .notes-feature {
@@ -859,3 +883,33 @@ html[lang="zh-CN"] .chapter-head h2 {
     opacity: 1 !important;
   }
 }
+
+/* Life section */
+.life-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem);
+  gap: 1.4rem clamp(2rem, 7vw, 6rem);
+  align-items: center;
+  max-width: 55rem;
+}
+.life-feature h2 { font-size: clamp(2rem, 4.2vw, 3.35rem); margin-bottom: 0.6rem; }
+.life-feature figure { width: min(100%, 16rem); }
+.life-feature img { display: block; width: 100%; height: auto; }
+.life-feature figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 0.4rem; }
+.life-reading { margin: 0.65rem 0 0.85rem; color: var(--secondary); }
+@media (max-width: 600px) {
+  .life-feature { grid-template-columns: 1fr; }
+}
+
+/* The print border stays sharp while the photo fades into its mat. */
+:where(.cover-portrait, .life-feature figure, .field-photograph, .field-side) img {
+  --photo-edge: 5px;
+  mask-image:
+    linear-gradient(to right, transparent, black var(--photo-edge), black calc(100% - var(--photo-edge)), transparent),
+    linear-gradient(to bottom, transparent, black var(--photo-edge), black calc(100% - var(--photo-edge)), transparent);
+  mask-composite: intersect;
+}
+.life-feature figure { padding: 0.45rem; border: 1px solid var(--rule); background: var(--tint); }
+.life-feature figcaption { padding-inline: 0.3rem; }
+.field-photograph .photo-reveal { padding: 0.3rem; }
+.field-side img { background: var(--tint); padding: 0.25rem; }
