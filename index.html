@@ -31,7 +31,7 @@
     <div class="folio-nav-actions">
       <details class="folio-menu">
         <summary>章节</summary>
-        <nav aria-label="章节导航"><a href="#experience">实习经历</a><a href="#markets">投研习作</a><a href="#field">公共经济与田野</a><a href="#archive">全部作品</a><a href="#honors">校园与荣誉</a><a href="#contact">联系</a></nav>
+        <nav aria-label="章节导航"><a href="#experience">实习经历</a><a href="#ai-workflow">AI Native 工程实践</a><a href="#markets">投研习作</a><a href="#field">公共经济与田野</a><a href="#archive">全部作品</a><a href="#honors">校园与荣誉</a><a href="#contact">联系</a></nav>
       </details>
       <a class="folio-resume" href="./resume.pdf" download="Gravin-Xiao-Resume.pdf" aria-label="下载中文简历 PDF">简历 <span aria-hidden="true">↓</span></a>
       <a class="folio-language" href="./en/index.html" hreflang="en" lang="en">English</a>
@@ -76,6 +76,73 @@
         <a class="folio-inline" href="./experience/index.html#cushman">实习交付详情 →</a>
         <a class="folio-inline" href="./research/valuation/index.html">课程估价案例 →</a>
         <a class="folio-inline" href="./experience/index.html">查看全部实习 →</a>
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="folio-section" id="ai-workflow" aria-labelledby="ai-workflow-title">
+  <div class="folio-frame">
+    <header class="chapter-head">
+      <h2 id="ai-workflow-title">AI Native · 多 Agent 工程实践</h2>
+      <p class="standfirst">我跟踪新工具，也用自己的项目验证它们。做投研时，我把取数、测算和复核拆给不同 Agent，先约定各自交什么、怎么验收。</p>
+    </header>
+
+    <div class="workflow-grid workflow-tools" data-reveal>
+      <p>我在 X、境内外技术论坛和开源社区追踪动态，顺着讨论找作者原文和项目文档，再回到本机用真实任务测试。</p>
+      <div>
+        <h3><a class="folio-inline" href="https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md">T3 Code</a></h3>
+        <p>用自己的项目核对入口、实际工作目录和历史会话。我先确认 Agent 在哪里工作，再决定哪些会话可以接着用。</p>
+      </div>
+      <div>
+        <h3><a class="folio-inline" href="https://github.com/garrytan/gbrain">GBrain</a></h3>
+        <p>实测 Codex 与 Claude Desktop 的共享记忆读写。交接时只留目标、已确认决定、产物位置和待办，接手方读回后再核对项目文件。</p>
+      </div>
+    </div>
+
+    <article class="workflow-case" aria-labelledby="workflow-case-title" data-reveal>
+      <header>
+        <h3 id="workflow-case-title">润泽科技 · 两路取证，一次对账</h3>
+        <p>我把「数据中心扩建后，经营现金流能覆盖多少现金资本开支？」拆成两条路径，再用公告原表核对两路交付。</p>
+      </header>
+      <ul class="workflow-grid workflow-roles">
+        <li>
+          <h4>Codex · 取证与复算</h4>
+          <p>查公司财报和交易所公告，逐项记录来源与口径，用 Python 还原单季指标，交付证据台账和测算底稿。</p>
+        </li>
+        <li>
+          <h4>Antigravity · 独立取数与验收</h4>
+          <p>另行从 Wind 取数，按期间、单位和指标定义对照公告原表及底稿，汇总核验结果和待核事项。</p>
+        </li>
+      </ul>
+
+      <details class="workflow-details">
+        <summary>查看任务卡与验收过程</summary>
+        <div class="workflow-grid workflow-checks">
+          <div>
+            <h4>派工前约定</h4>
+            <p>来源用公开披露和 Wind，先分清 2026 年上半年、前三季度累计值和第三季度单季值。各路线只写指定工作目录。中途先验收原始凭证和复算表，再写底稿。缺项进待核清单。</p>
+          </div>
+          <div>
+            <h4>对账后决定怎么写</h4>
+            <p>从合并现金流量表分别取经营现金流净额和购建长期资产支付的现金，用前三季度累计值减去半年累计值，再用两个单季数计算覆盖率。新交付容量的计费功率与回款时点缺少公开数据，留在待核清单，由我判断哪些结论能写进稿子。</p>
+            <p class="workflow-links">
+              <a class="folio-inline" href="https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-23/73604976-c1af-4c7a-9519-36e206e94510.PDF">三季报</a>
+              <a class="folio-inline" href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12562977&amp;stockid=300442">半年报全文</a>
+            </p>
+          </div>
+        </div>
+        <p class="workflow-reading">这套流程可以用三种工程做法来理解。Karpathy 的 autoresearch 用任务文件和固定评估约束执行，Anthropic 的并行工作流提供交叉核验的思路，OpenAI 的 harness engineering 强调设计工作环境和反馈。</p>
+        <ul class="workflow-links">
+          <li><a class="folio-inline" href="https://github.com/karpathy/autoresearch/blob/master/program.md">Karpathy · autoresearch</a></li>
+          <li><a class="folio-inline" href="https://www.anthropic.com/research/building-effective-agents">Anthropic · Agent workflows</a></li>
+          <li><a class="folio-inline" href="https://openai.com/index/harness-engineering/">OpenAI · Harness engineering</a></li>
+        </ul>
+      </details>
+
+      <p class="workflow-links workflow-studies">
+        <a class="folio-inline" href="./research/equity-notes/index.html#range">读润泽科技习作 →</a>
+        <a class="folio-inline" href="./research/equity-notes/index.html#jiangsu">读宁沪高速习作 →</a>
       </p>
     </article>
   </div>

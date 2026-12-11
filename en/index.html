@@ -31,7 +31,7 @@
     <div class="folio-nav-actions">
       <details class="folio-menu">
         <summary>Sections</summary>
-        <nav aria-label="Chapters"><a href="#experience">Experience</a><a href="#markets">Investment Research</a><a href="#field">Public Economics &amp; Fieldwork</a><a href="#archive">All Work</a><a href="#honors">Campus &amp; Honors</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Chapters"><a href="#experience">Experience</a><a href="#ai-workflow">AI-Native Engineering</a><a href="#markets">Investment Research</a><a href="#field">Public Economics &amp; Fieldwork</a><a href="#archive">All Work</a><a href="#honors">Campus &amp; Honors</a><a href="#contact">Contact</a></nav>
       </details>
       <a class="folio-resume" href="../resume.pdf" download="Gravin-Xiao-Resume.pdf" aria-label="Download Chinese résumé PDF">Résumé <span aria-hidden="true">↓</span></a>
       <a class="folio-language" href="../index.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>
@@ -76,6 +76,73 @@
         <a class="folio-inline" href="./experience/index.html#cushman">Read the internship case →</a>
         <a class="folio-inline" href="./research/valuation/index.html">Read the coursework example →</a>
         <a class="folio-inline" href="./experience/index.html">See all internships →</a>
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="folio-section" id="ai-workflow" aria-labelledby="ai-workflow-title">
+  <div class="folio-frame">
+    <header class="chapter-head">
+      <h2 id="ai-workflow-title">AI-Native Research Engineering</h2>
+      <p class="standfirst">I follow new tools and test them in my own projects. For investment research, I split data collection, calculation and review across agents, with clear deliverables and checks for each.</p>
+    </header>
+
+    <div class="workflow-grid workflow-tools" data-reveal>
+      <p>I follow X, Chinese and international tech forums, and open-source communities. I trace discussions back to the authors or project docs, then test the tools locally on real tasks.</p>
+      <div>
+        <h3><a class="folio-inline" href="https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md">T3 Code</a></h3>
+        <p>I checked project entries, working directories and past sessions against my own projects. That tells me where an agent is working and which sessions it can resume.</p>
+      </div>
+      <div>
+        <h3><a class="folio-inline" href="https://github.com/garrytan/gbrain">GBrain</a></h3>
+        <p>I tested shared-memory reads and writes across Codex and Claude Desktop. Handoffs carry the goal, confirmed decisions, artifact locations and open tasks. The receiving agent reads them back and checks the project files.</p>
+      </div>
+    </div>
+
+    <article class="workflow-case" aria-labelledby="workflow-case-title" data-reveal>
+      <header>
+        <h3 id="workflow-case-title">Range Technology · Two research paths, one reconciliation</h3>
+        <p>I split one question into two research paths: how much cash capital expenditure could operating cash flow cover after the data center expansion? I reconciled both outputs against the filing tables.</p>
+      </header>
+      <ul class="workflow-grid workflow-roles">
+        <li>
+          <h4>Codex · Evidence and calculations</h4>
+          <p>Read company filings and exchange disclosures, record the source and definition for each figure, reconstruct quarterly metrics in Python, and deliver an evidence ledger and working papers.</p>
+        </li>
+        <li>
+          <h4>Antigravity · Independent retrieval and review</h4>
+          <p>Pull figures separately from Wind. Compare reporting periods, units and metric definitions against the original filing tables and working papers, then record the checks and open items.</p>
+        </li>
+      </ul>
+
+      <details class="workflow-details">
+        <summary>See the task brief and acceptance checks</summary>
+        <div class="workflow-grid workflow-checks">
+          <div>
+            <h4>Before delegation</h4>
+            <p>Use public filings and Wind. Keep H1, nine-month and standalone Q3 2026 figures separate. Each track writes only to its assigned directory. Check the source evidence and calculation sheet at the midpoint before drafting the working paper. Log missing items for follow-up.</p>
+          </div>
+          <div>
+            <h4>After reconciliation</h4>
+            <p>Take net operating cash flow and cash paid to acquire or build long-term assets from the consolidated cash-flow statements. Subtract each H1 figure from its nine-month total, then calculate coverage from the two standalone Q3 values. Billable capacity and collection timing for newly delivered facilities stay open. I decide which conclusions go into the draft.</p>
+            <p class="workflow-links">
+              <a class="folio-inline" href="https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-23/73604976-c1af-4c7a-9519-36e206e94510.PDF">Q3 filing</a>
+              <a class="folio-inline" href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12562977&amp;stockid=300442">Full half-year report</a>
+            </p>
+          </div>
+        </div>
+        <p class="workflow-reading">Three engineering ideas help explain the design: write the task and acceptance criteria up front, as in Karpathy’s autoresearch; use parallel cross-checks, as described by Anthropic; and apply OpenAI’s harness engineering approach to the working environment and feedback loops.</p>
+        <ul class="workflow-links">
+          <li><a class="folio-inline" href="https://github.com/karpathy/autoresearch/blob/master/program.md">Karpathy · autoresearch</a></li>
+          <li><a class="folio-inline" href="https://www.anthropic.com/research/building-effective-agents">Anthropic · Agent workflows</a></li>
+          <li><a class="folio-inline" href="https://openai.com/index/harness-engineering/">OpenAI · Harness engineering</a></li>
+        </ul>
+      </details>
+
+      <p class="workflow-links workflow-studies">
+        <a class="folio-inline" href="./research/equity-notes/index.html#range">Read the Range Technology study →</a>
+        <a class="folio-inline" href="./research/equity-notes/index.html#jiangsu">Read the Jiangsu Expressway study →</a>
       </p>
     </article>
   </div>
