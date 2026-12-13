@@ -927,3 +927,21 @@ html[lang="zh-CN"] .chapter-head h2 {
   .folio-resume { flex-direction: column; gap: 0; }
   .folio-resume small { font-size: .64rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .download-arrow { display: inline-block; transition: transform 240ms cubic-bezier(.2,.7,.25,1); }
+  .folio-nav .folio-resume:hover { text-decoration: none; }
+  .folio-resume small, .cover-actions .btn-ghost small { position: relative; }
+  .folio-resume small::after, .cover-actions .btn-ghost small::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms cubic-bezier(.2,.7,.25,1);
+  }
+  :is(.folio-resume, .cover-actions .btn-ghost):is(:hover,:focus-visible,:active) .download-arrow { transform: translateY(2px); }
+  :is(.folio-resume, .cover-actions .btn-ghost):is(:hover,:focus-visible,:active) small::after { transform: scaleX(1); }
+}
