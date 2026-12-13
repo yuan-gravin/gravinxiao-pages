@@ -426,7 +426,7 @@ html[lang="zh-CN"] .chapter-head h2 {
 .valuation-steps p { color: var(--secondary); font-size: 0.97rem; line-height: 1.65; }
 .valuation-links { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
 
-/* AI-Native Research Engineering */
+/* AI-Native Practice */
 #ai-workflow .standfirst { max-width: 68ch; margin-top: 0.75rem; }
 .ai-pillars {
   display: grid;
@@ -780,6 +780,39 @@ html[lang="zh-CN"] .chapter-head h2 {
   margin-top: 0.2rem;
 }
 
+.notes-list {
+  border-top: 2px solid var(--ink);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.notes-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 0.5rem clamp(1.25rem, 3.5vw, 2.5rem);
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.notes-list h3 {
+  font-size: clamp(1.16rem, 1.85vw, 1.42rem);
+  margin: 0.2rem 0 0;
+}
+.notes-list h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+}
+.notes-list h3 a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.notes-item-desc {
+  color: var(--secondary);
+  margin: 0;
+}
+
 
 /* Campus & honors */
 .honor-ledger { border-top: 2px solid var(--ink); }
@@ -822,7 +855,8 @@ html[lang="zh-CN"] .chapter-head h2 {
   .workflow-grid,
   .reit-feature,
   .field-reports,
-  .notes-feature {
+  .notes-feature,
+  .notes-list li {
     grid-template-columns: minmax(0, 1fr);
   }
   .reit-feature dl { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
