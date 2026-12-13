@@ -1,7 +1,1201 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从农房空置到入户核查：一个工具原型"><title>从农房空置到入户核查：一个工具原型 | 肖广源 · Gravin Xiao</title><link rel="stylesheet" href="../../styles.css"><script defer src="../../site.js"></script><link rel="icon" href="../../favicon.ico?v=gx">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="农房盘活研究工作台">
+<title>农房盘活研究工作台 | 肖广源 · Gravin Xiao</title>
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="../../site.js">
+</script>
+<link rel="icon" href="../../favicon.ico?v=gx"><link rel="stylesheet" href="../../housing.css">
+<script defer src="../../housing.js">
+</script>
+
 <!-- search metadata -->
 <link rel="canonical" href="https://gravinxiao.com/research/tools/">
 <link rel="alternate" hreflang="zh-CN" href="https://gravinxiao.com/research/tools/">
 <link rel="alternate" hreflang="en" href="https://gravinxiao.com/en/research/tools/">
 <link rel="alternate" hreflang="x-default" href="https://gravinxiao.com/research/tools/">
-<!-- /search metadata --></head><body class="studio"><div class="reading-line" aria-hidden="true"></div><a class="skip" href="#main">跳到正文</a><header><div class="wrap top"><a class="wordmark" href="../../index.html">肖广源 · Gravin Xiao</a><nav aria-label="主导航"><a href="../../index.html">首页</a><a aria-current="page" href="../../research/index.html">研究档案</a><a href="../../experience/index.html">实习经历</a><a href="../../about/index.html">关于我</a><a href="../../honors/index.html">荣誉与实践</a></nav><a class="lang" href="../../en/research/tools/index.html" hreflang="en" lang="en">English</a></div></header><main class="wrap" id="main"><div class="page-head"><p class="kicker">团队项目 · 工具原型</p><h1>从农房空置到入户核查：一个工具原型</h1><p>基于入户回访中发现的留用与闲置差异，团队把房屋状态、返乡留用时段和待核条件拆成检查项，做成可离线填报和打印的核查单原型。我担任学生项目负责人。</p></div><article class="prose"><h2>为什么做</h2><p>门锁着、一年里住得少、现在能租，是三件不同的事。团队把这些差别整理成村干部入户时可以逐项询问的检查项。</p><h2>做出来什么</h2><p>我们制作了离线网页原型，用于登记房屋情况、返乡留用时段和待核问题，生成可打印的核查单。我是项目负责人；这是团队成果，不是已部署的政务系统。</p><h2>不能替代什么</h2><p>它不替代权属、审批或合同核验，也不把政策材料里的文字当成对具体房屋的认定。</p></article><p class="pad"><a href="../index.html">回到研究档案</a></p></main><footer class="wrap footer"><p><strong>肖广源</strong> · 不动产投资 / 公募 REITs / 公共经济</p><a href="https://www.linkedin.com/in/guangyuan-xiao/">LinkedIn</a></footer></body></html>
+<!-- /search metadata --></head>
+<body class="studio">
+<div class="reading-line" aria-hidden="true">
+</div>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+<div class="wrap top">
+<a class="wordmark" href="../../index.html">肖广源 · Gravin Xiao</a>
+<nav aria-label="主导航">
+<a href="../../index.html">首页</a>
+<a aria-current="page" href="../../research/index.html">研究档案</a>
+<a href="../../experience/index.html">实习经历</a>
+<a href="../../about/index.html">关于我</a>
+<a href="../../honors/index.html">荣誉与实践</a>
+</nav>
+<a class="lang" href="../../en/research/tools/index.html" hreflang="en" lang="en">English</a>
+</div>
+</header>
+<main class="wrap" id="main">
+<div class="lab">
+<header class="page-head">
+<p class="kicker">大创项目 · 2025–2026 · 学生项目负责人</p>
+<h1>农房盘活研究工作台</h1>
+<p>村里有空房，家里愿意租吗？我们从婺源的一次回访出发，分别看村庄、家庭和地方政策。</p>
+</header>
+<section class="jump">
+<a href="#part1">01 返乡</a>
+<a href="#part2">02 村庄</a>
+<a href="#part3">03 家庭</a>
+<a href="#part4">04 政策</a>
+<a href="#part5">05 回访</a>
+<a href="#part6">06 方法</a>
+</section>
+<section id="part1">
+<span class="kicker">01 / 06</span>
+<h2>一年只住几天，也要留着吗？</h2>
+<p>前期线上问卷中，31 份回答说春节以外无人居住。其中 26 份说春节仍有人回来。若租客想住满一年，最先要谈的可能就是这几天。</p>
+<div class="season" aria-hidden="true">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<p class="legend">酒红 26 份 · 春节有人住　灰色 5 份 · 其余回答，出租意愿未知</p>
+</section>
+<section id="part2">
+<span class="kicker">02 / 06</span>
+<h2>什么样的村庄空房较少？</h2>
+<p>常住人口与户籍人口之比提高 10 个百分点时，村庄落在最低空置档的预测概率平均提高 2.33 个百分点。下表显示四档概率如何一起变化。</p>
+<table>
+<caption>表 4 · 2024–2026 年有序 Logit · 1,128 条村年记录，60 区县</caption>
+<thead>
+<tr>
+<th scope="col">空置率</th>
+<th scope="col">平均变化（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">&lt;10%</th>
+<td>
+<span class="bar">
+<i style="width:46.6%;left:50%">
+</i>
+</span>+2.33</td>
+</tr>
+<tr>
+<th scope="row">10–&lt;30%</th>
+<td>
+<span class="bar">
+<i style="width:22.2%;right:50%">
+</i>
+</span>-1.11</td>
+</tr>
+<tr>
+<th scope="row">30–&lt;50%</th>
+<td>
+<span class="bar">
+<i style="width:12.6%;right:50%">
+</i>
+</span>-0.63</td>
+</tr>
+<tr>
+<th scope="row">≥50%</th>
+<td>
+<span class="bar">
+<i style="width:11.8%;right:50%">
+</i>
+</span>-0.59</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>换一种空置率编码，结论还成立吗？</summary>
+<p>2024、2025 年用数值重建档位，2026 年直接问区间。模型控制住房结构、年份和区县，最低档变化的 95% 置信区间为 [0.99, 3.66] 个百分点。改变早期小数填答的解释，关联方向一致，强度有变。</p>
+<table>
+<caption>附表 6 · 人口比系数及区县聚类标准误</caption>
+<thead>
+<tr>
+<th scope="col">口径</th>
+<th scope="col">观测</th>
+<th scope="col">系数</th>
+<th scope="col">标准误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">主编码</th>
+<td>1,128</td>
+<td>−1.296</td>
+<td>0.393</td>
+</tr>
+<tr>
+<th scope="row">替代编码</th>
+<td>1,128</td>
+<td>−0.832</td>
+<td>0.297</td>
+</tr>
+<tr>
+<th scope="row">2026</th>
+<td>377</td>
+<td>−1.210</td>
+<td>0.509</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="part3">
+<span class="kicker">03 / 06</span>
+<h2>家里另有商品房，更愿意盘活老宅吗？</h2>
+<p>2023 年情景题有 6,769 份回答。3,375 户选择具体方式，2,832 户选择无需处理，562 户选其他。第一阶段比较是否明确选择盘活，第二阶段只在选择盘活的家庭中比较是否愿意集体统租。</p>
+<label>第一阶段 · 固定 6,010 户，逐步加入控制变量<select id="model">
+<option value="0">直接比较</option>
+<option value="1">加入区县与村庄差异</option>
+<option value="2">再加人口与家庭结构</option>
+<option value="3">再加收入与宅基地面积</option>
+<option value="4">再加信息接触与村庄发展</option>
+<option value="5">完整模型，含村级制度</option>
+</select>
+</label>
+<div class="estimate" aria-live="polite">
+<strong id="value">
+</strong>
+<span id="ci">
+</span>
+<div class="axis" aria-hidden="true">
+<i>
+</i>
+</div>
+<div class="ticks">
+<span>−10</span>
+<span>0</span>
+<span>+10</span>
+</div>
+</div>
+<table id="effects">
+<caption>表 6 · 有商品房组减去无商品房组，单位为百分点</caption>
+<thead>
+<tr>
+<th scope="col">累计控制</th>
+<th scope="col">平均差</th>
+<th scope="col">95% 置信区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">原始</th>
+<td>+0.71</td>
+<td>−3.36 / +4.78</td>
+</tr>
+<tr>
+<th scope="row">区县与村庄</th>
+<td>−1.99</td>
+<td>−5.69 / +1.71</td>
+</tr>
+<tr>
+<th scope="row">家庭结构</th>
+<td>−3.70</td>
+<td>−7.31 / −0.09</td>
+</tr>
+<tr>
+<th scope="row">收入与面积</th>
+<td>−4.04</td>
+<td>−7.69 / −0.39</td>
+</tr>
+<tr>
+<th scope="row">信息与发展</th>
+<td>−4.52</td>
+<td>−8.14 / −0.90</td>
+</tr>
+<tr>
+<th scope="row">完整模型</th>
+<td>−4.58</td>
+<td>−8.22 / −0.94</td>
+</tr>
+</tbody>
+</table>
+<p>两组年均收入分别为 10.95 万元和 5.52 万元。直接比较的区间跨零，加入区县和村庄差异后方向改变。完整模型中差异为 −4.58 个百分点。仅凭另有住房，无法判断一户是否愿意出租。</p>
+<details>
+<summary>第二阶段、Shapley 分解与稳健性</summary>
+<p>表 5 · 户级两阶段多层 Logit 在筛选有效回答和协变量后分别使用 6,010 户、3,251 户。第二阶段，另有商品房与选择统租的平均概率差为 −3.24 个百分点，95% 区间 [−7.50, 1.02]，证据不足以判断方向。</p>
+<p>表 6 · 用线性概率模型作对照，从 +0.71 到 −4.49，变化为 −5.20 个百分点。Shapley 对不同加入顺序取平均，区县、信息与发展、家庭结构、收入与面积、村级制度分别占变化的 43.3%、22.5%、18.2%、14.8%、1.1%（四舍五入）。分解描述估计值的变化，不代表因果贡献。</p>
+<p>表 7 · 探索性分区检验排除东北单县，共 5,830 户。家庭收入取 ln(1+元)，第一阶段东、中、西部平均边际效应依次为 −0.03、+2.30、+0.56 个百分点。仅中部的 95% 区间不跨零。分区结果不用于判断单户。</p>
+</details>
+</section>
+<section id="part4">
+<span class="kicker">04 / 06</span>
+<h2>政策写到了哪一步？</h2>
+<p>17 地存档中，15 地提到规划用途，6 地涉及合同履约，只有 1 地明确提及信息撮合。安新、无极材料不足，单列待核。点击格子查看编码依据。</p>
+<div class="controls">
+<label>地区<select id="region">
+<option value="0">全部</option>
+<option value="1">青浦</option>
+<option value="2">嘉善</option>
+<option value="3">桐乡</option>
+<option value="4">淳安</option>
+<option value="5">卧龙</option>
+<option value="6">鹿邑</option>
+<option value="7">偃师区</option>
+<option value="8">公安</option>
+<option value="9">东安</option>
+<option value="10">衡东</option>
+<option value="11">安新</option>
+<option value="12">无极</option>
+<option value="13">平顺</option>
+<option value="14">乾安</option>
+<option value="15">蒲城</option>
+<option value="16">周至</option>
+<option value="17">康县</option>
+</select>
+</label>
+<label>政策方向<select id="topic">
+<option value="0">全部</option>
+<option value="1">摸排台账</option>
+<option value="2">确权登记</option>
+<option value="3">居住与成员权益</option>
+<option value="4">规划用途</option>
+<option value="5">修缮安全</option>
+<option value="6">信息撮合</option>
+<option value="7">自主出租经营</option>
+<option value="8">合作入股</option>
+<option value="9">集体组织与委托运营</option>
+<option value="10">合同履约</option>
+<option value="11">财政金融支持</option>
+<option value="12">公共共享利用</option>
+<option value="13">内部调剂与自愿退出</option>
+<option value="14">监管与纠纷处理</option>
+</select>
+</label>
+</div>
+<p class="legend">● 有安排　△ 仅限制　– 未见直接条款　? 材料不足</p>
+<p id="evidence" role="status">选择任一格查看地区、方向与存档来源。</p>
+<div class="matrix" tabindex="0" role="region" aria-label="政策矩阵，左右滑动">
+<table>
+<caption>17 地 × 14 个方向 · 存档文本</caption>
+<thead>
+<tr>
+<th scope="col">地区</th>
+<th scope="col">摸排台账</th>
+<th scope="col">确权登记</th>
+<th scope="col">居住与成员权益</th>
+<th scope="col">规划用途</th>
+<th scope="col">修缮安全</th>
+<th scope="col">信息撮合</th>
+<th scope="col">自主出租经营</th>
+<th scope="col">合作入股</th>
+<th scope="col">集体组织与委托运营</th>
+<th scope="col">合同履约</th>
+<th scope="col">财政金融支持</th>
+<th scope="col">公共共享利用</th>
+<th scope="col">内部调剂与自愿退出</th>
+<th scope="col">监管与纠纷处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">青浦</th>
+<td>
+<button type="button" data-ref="青浦区农村房地一体宅基地确权登记工作实施方案（2024）" data-code="0" aria-label="青浦 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="青浦区农村宅基地使用权和房屋所有权确权登记（2023）" data-code="0" aria-label="青浦 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《上海市青浦区农村村民住房建设管理实施细则》（2019）" data-code="0" aria-label="青浦 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《上海市青浦区农村村民住房建设管理实施细则》（2019）" data-code="0" aria-label="青浦 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《上海市青浦区农村村民住房建设管理实施细则》（2019）" data-code="0" aria-label="青浦 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="关于推进农村闲置住房盘活利用增加农村居民财产性收入的意见（试行）" data-code="0" aria-label="青浦 · 信息撮合 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="关于推进农村闲置住房盘活利用增加农村居民财产性收入的意见（试行）" data-code="0" aria-label="青浦 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="关于推进农村闲置住房盘活利用增加农村居民财产性收入的意见（试行）" data-code="0" aria-label="青浦 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="关于推进农村闲置住房盘活利用增加农村居民财产性收入的意见（试行）" data-code="0" aria-label="青浦 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="关于推进农村闲置住房盘活利用增加农村居民财产性收入的意见（试行）" data-code="0" aria-label="青浦 · 合同履约 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《上海市青浦区农村村民住房建设管理实施细则》（2019）" data-code="0" aria-label="青浦 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="关于推进农村闲置住房盘活利用增加农村居民财产性收入的意见（试行）" data-code="0" aria-label="青浦 · 公共共享利用 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《上海市青浦区农村村民住房建设管理实施细则》（2019）" data-code="0" aria-label="青浦 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《上海市青浦区农村村民住房建设管理实施细则》（2019）" data-code="0" aria-label="青浦 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">嘉善</th>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="嘉善 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="1" aria-label="嘉善 · 自主出租经营 · 仅限制">△</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="嘉善 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="嘉善 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="嘉善 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="嘉善 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="嘉善县农村宅基地管理办法（2025）" data-code="0" aria-label="嘉善 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">桐乡</th>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 摸排台账 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="桐乡市农村村民建房用地管理办法（2019）" data-code="0" aria-label="桐乡 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="桐乡市农村村民建房用地管理办法（2019）" data-code="0" aria-label="桐乡 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="桐乡市农村村民建房用地管理办法（2019）" data-code="0" aria-label="桐乡 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="桐乡市农村村民建房用地管理办法（2019）" data-code="0" aria-label="桐乡 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="桐乡市农村村民建房用地管理办法（2019）" data-code="1" aria-label="桐乡 · 自主出租经营 · 仅限制">△</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 财政金融支持 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="桐乡 · 内部调剂与自愿退出 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="桐乡市农村村民建房用地管理办法（2019）" data-code="0" aria-label="桐乡 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">淳安</th>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="淳安 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 合同履约 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="淳安 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="淳安县农村宅基地和住房审批建设管理实施办法（2024）" data-code="0" aria-label="淳安 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">卧龙</th>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="卧龙 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="卧龙区农村宅基地和村民自建住房管理办法（试行）（2023）" data-code="0" aria-label="卧龙 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 合同履约 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="卧龙 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="卧龙 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">鹿邑</th>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="鹿邑 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《鹿邑县农村宅基地和村民自建住房管理办法(试行)》（2021）" data-code="0" aria-label="鹿邑 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 合同履约 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《鹿邑县农村宅基地和村民自建住房管理办法(试行)》（2021）" data-code="0" aria-label="鹿邑 · 公共共享利用 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="鹿邑 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">偃师区</th>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="偃师区 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="偃师区 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 合同履约 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="偃师区 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《河南省农村宅基地和村民自建住房管理办法》（2025）" data-code="0" aria-label="偃师区 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">公安</th>
+<td>
+<button type="button" data-ref="《公安县农村宅基地和农房审批管理暂行办法》（2021）" data-code="0" aria-label="公安 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《公安县农村宅基地和农房审批管理暂行办法》（2021）" data-code="0" aria-label="公安 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《公安县农村宅基地和农房审批管理暂行办法》（2021）" data-code="0" aria-label="公安 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《公安县农村宅基地和农房审批管理暂行办法》（2021）" data-code="0" aria-label="公安 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《公安县农村宅基地和农房审批管理暂行办法》（2021）" data-code="0" aria-label="公安 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 自主出租经营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《湖北省保障农村村民住宅建设合理用地实施细则》（2020）" data-code="0" aria-label="公安 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="公安 · 内部调剂与自愿退出 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《公安县农村宅基地和农房审批管理暂行办法》（2021）" data-code="0" aria-label="公安 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">东安</th>
+<td>
+<button type="button" data-ref="《东安县农村宅基地管理暂行办法》（2021）" data-code="0" aria-label="东安 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 确权登记 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《东安县农村宅基地管理暂行办法》（2021）" data-code="0" aria-label="东安 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《东安县农村宅基地管理暂行办法》（2021）" data-code="0" aria-label="东安 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 修缮安全 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《东安县农村宅基地管理暂行办法》（2021）" data-code="1" aria-label="东安 · 自主出租经营 · 仅限制">△</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 财政金融支持 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="东安 · 内部调剂与自愿退出 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《东安县农村宅基地管理暂行办法》（2021）" data-code="0" aria-label="东安 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">衡东</th>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="衡东 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="1" aria-label="衡东 · 自主出租经营 · 仅限制">△</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="衡东 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="衡东 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="衡东 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="衡东 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="衡东 · 内部调剂与自愿退出 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《衡东县农村住房建设审批管理办法（试行）》（2026）" data-code="0" aria-label="衡东 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">安新</th>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 摸排台账 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 确权登记 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 居住与成员权益 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 规划用途 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 修缮安全 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 信息撮合 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 自主出租经营 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 合作入股 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 集体组织与委托运营 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 合同履约 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 财政金融支持 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 公共共享利用 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 内部调剂与自愿退出 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="安新 · 监管与纠纷处理 · 材料不足">?</button>
+</td>
+</tr>
+<tr>
+<th scope="row">无极</th>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 摸排台账 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 确权登记 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 居住与成员权益 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 规划用途 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 修缮安全 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 信息撮合 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 自主出租经营 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 合作入股 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 集体组织与委托运营 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 合同履约 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 财政金融支持 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 公共共享利用 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 内部调剂与自愿退出 · 材料不足">?</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="3" aria-label="无极 · 监管与纠纷处理 · 材料不足">?</button>
+</td>
+</tr>
+<tr>
+<th scope="row">平顺</th>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 摸排台账 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 确权登记 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 居住与成员权益 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《平顺县承接省政府授权村民宅基地用地审批权实施方案》（2024）" data-code="0" aria-label="平顺 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 修缮安全 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 自主出租经营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 集体组织与委托运营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 财政金融支持 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="平顺 · 内部调剂与自愿退出 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《平顺县承接省政府授权村民宅基地用地审批权实施方案》（2024）" data-code="0" aria-label="平顺 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">乾安</th>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 摸排台账 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="加快全县农村宅基地和集体建设用地使用权确权登记发证工作实施方案（2021）" data-code="0" aria-label="乾安 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《吉林省土地管理条例》（2023）" data-code="0" aria-label="乾安 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《吉林省土地管理条例》（2023）" data-code="0" aria-label="乾安 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 修缮安全 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 自主出租经营 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《吉林省土地管理条例》（2023）" data-code="0" aria-label="乾安 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="加快全县农村宅基地和集体建设用地使用权确权登记发证工作实施方案（2021）" data-code="0" aria-label="乾安 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="乾安 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《吉林省土地管理条例》（2023）" data-code="0" aria-label="乾安 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="加快全县农村宅基地和集体建设用地使用权确权登记发证工作实施方案（2021）" data-code="0" aria-label="乾安 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">蒲城</th>
+<td>
+<button type="button" data-ref="蒲城县人民政府办公室关于规范农村宅基地审批管理的通知（2021）" data-code="0" aria-label="蒲城 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="蒲城县人民政府办公室关于规范农村宅基地审批管理的通知（2021）" data-code="0" aria-label="蒲城 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="蒲城 · 居住与成员权益 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="蒲城 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="蒲城县人民政府办公室关于规范农村宅基地审批管理的通知（2021）" data-code="0" aria-label="蒲城 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="蒲城 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="蒲城 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="蒲城 · 合作入股 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="蒲城 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="蒲城 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="蒲城县人民政府办公室关于规范农村宅基地审批管理的通知（2021）" data-code="0" aria-label="蒲城 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="蒲城 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="蒲城 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="蒲城 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">周至</th>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="周至 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="周至县农村宅基地审批、管理、执法具体操作办法（试行）（2024）" data-code="0" aria-label="周至 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="周至 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="周至县农村宅基地审批、管理、执法具体操作办法（试行）（2024）" data-code="0" aria-label="周至 · 合同履约 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="周至 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="《陕西省实施〈中华人民共和国土地管理法〉办法》（2022）" data-code="0" aria-label="周至 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="《西安市农村住房建设管理实施细则》（2026）" data-code="0" aria-label="周至 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+<tr>
+<th scope="row">康县</th>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 摸排台账 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 确权登记 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 居住与成员权益 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 规划用途 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 修缮安全 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="康县 · 信息撮合 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省实施《中华人民共和国土地管理法》办法（2022）" data-code="0" aria-label="康县 · 自主出租经营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省实施《中华人民共和国土地管理法》办法（2022）" data-code="0" aria-label="康县 · 合作入股 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省实施《中华人民共和国土地管理法》办法（2022）" data-code="0" aria-label="康县 · 集体组织与委托运营 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="康县 · 合同履约 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 财政金融支持 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="" data-code="2" aria-label="康县 · 公共共享利用 · 未见直接条款">–</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省实施《中华人民共和国土地管理法》办法（2022）" data-code="0" aria-label="康县 · 内部调剂与自愿退出 · 有安排">●</button>
+</td>
+<td>
+<button type="button" data-ref="甘肃省农村住房建设管理办法（2024）" data-code="0" aria-label="康县 · 监管与纠纷处理 · 有安排">●</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>两条原文与编码方法</summary>
+<p>团队按方向整理 821 条依据，同一段可涉及多项。仅反映存档文本覆盖情况，无法判断现行效力、服务质量或某户的适用资格。</p>
+<p>
+<a href="https://www.shanghai.gov.cn/gwk/search/content/0eb4ceb021c1492daedbfb72e559dc5b">青浦 · 信息撮合 ↗</a>
+</p>
+<blockquote lang="zh-CN">（二）强化村集体经济组织居间服务。充分尊重农民意愿，引导农户将闲置住房委托给村集体经济组织，统一发布信息、做好供需对接。</blockquote>
+<p>
+<a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2241/site/attach/0/c02b1ee08ced4fc9ae59302dd3c5803f.pdf">淳安 · 合同履约 ↗</a>
+</p>
+<blockquote lang="zh-CN">（三）县农业农村局应通过制定宅基地转让示范合同等方式引导规范转让行为。</blockquote>
+</details>
+</section>
+<section id="part5">
+<span class="kicker">05 / 06</span>
+<h2>有人想租，下一次上门问什么？</h2>
+<p>试着改变案例条件。沿用团队核查单的顺序，先核实权属、意愿和留用，再查安全与用途，最后对接需求。所有选项只在本页生效。</p>
+<form id="visit">
+<div class="controls">
+<label>权属及共有人意见<select id="rights">
+<option value="0">已核对一致</option>
+<option value="1">尚未核实或有分歧</option>
+</select>
+</label>
+<label>房主意愿<select id="consent">
+<option value="0">还没想好</option>
+<option value="1">愿意</option>
+<option value="2">不愿意</option>
+</select>
+</label>
+<label>家庭留用<select id="holiday">
+<option value="0">春节留用与租期冲突</option>
+<option value="1">已错开或无留用</option>
+<option value="2">待问清</option>
+</select>
+</label>
+<label>安全与用途<select id="safe">
+<option value="0">还需核实</option>
+<option value="1">已核实符合拟议用途</option>
+</select>
+</label>
+<label>实际需求<select id="demand">
+<option value="0">有意向承租人</option>
+<option value="1">尚无明确需求</option>
+</select>
+</label>
+<label>集体服务<select id="help">
+<option value="0">只协助对接</option>
+<option value="1">受托管理，授权待核</option>
+<option value="2">家庭自行安排</option>
+</select>
+</label>
+</div>
+<div class="outcome" aria-live="polite">
+<h3 id="route">
+</h3>
+<ul id="tasks">
+</ul>
+</div>
+<button type="reset">重置案例</button> <button type="button" id="print">打印回访单</button>
+</form>
+</section>
+<section id="part6">
+<span class="kicker">06 / 06</span>
+<h2>研究分工与边界</h2>
+<p>2025–2026 年，我作为学生项目负责人统筹选题与成果整合。团队从比较村庄条件转向逐户核查，结合婺源走访、学校千村调查数据和政策文本开发工作台。模型及表号来自团队结项报告《以闲置、何以盘活》。</p>
+<p>线上初调、村年记录与家庭情景题来自不同样本。图表只切换已估计的汇总结果。核查单按选项生成回访问题，不预测意愿，也不替代现场核验、审批或合同审查。</p>
+</section>
+</div>
+<p class="pad">
+<a href="../index.html">回到研究档案</a>
+</p>
+</main>
+<footer class="wrap footer">
+<p>
+<strong>肖广源</strong> · 不动产投资 / 公募 REITs / 公共经济</p>
+<a href="https://www.linkedin.com/in/guangyuan-xiao/">LinkedIn</a>
+</footer>
+</body>
+</html>

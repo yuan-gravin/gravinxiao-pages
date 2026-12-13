@@ -1,0 +1,48 @@
+.lab { max-width: 56rem; margin: auto; overflow-wrap: anywhere; }
+.lab section { padding: clamp(2rem,5vw,4rem) 0; border-bottom: 1px solid var(--rule); }
+.lab .jump, .lab .controls { display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
+.lab .jump { justify-content: space-between; padding: 1rem 0; }
+.lab h2 { margin: .65rem 0 1.25rem; }
+.lab p { margin: 1rem 0; max-width: 70ch; }
+.lab details { border-left: 2px solid var(--accent); padding-left: 1rem; margin: 1.5rem 0; }
+.lab blockquote { margin: 1rem; }
+.lab .legend,.lab caption { font-size: .9rem; color: var(--muted); }
+.lab table { width: 100%; border-collapse: collapse; margin: 1.3rem 0; font-size: clamp(.8rem,2vw,1rem); font-variant-numeric: tabular-nums; }
+.lab caption { text-align: left; padding-bottom: .55rem; }
+.lab td,.lab th { border-block: 1px solid var(--rule); padding: .55rem .25rem; text-align: right; }
+.lab th:first-child { text-align: left; }
+.lab .active, .lab .outcome, .lab .estimate { background: #eee7db; }
+.lab .season { display: grid; grid-template-columns: repeat(31,1fr); gap: 3px; }
+.season i { height: 3rem; background: var(--accent); }
+.season i:nth-child(n+27) { background:#bdb4ab; }
+.lab label { display: block; flex: 1 1 19rem; min-width: 0; }
+.lab select,.lab button { font: inherit; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 2px; padding: .5rem; min-height: 44px; cursor: pointer; }
+.lab select { display: block; width: 100%; margin-top: .25rem; }
+.lab :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lab .estimate,.lab .outcome { margin: 1.4rem 0; padding: 1rem 1.4rem; }
+.estimate strong { display: block; font: bold clamp(1.5rem,4vw,2.4rem) var(--serif); color: var(--accent); }
+.axis,.bar { position: relative; background: linear-gradient(90deg,transparent calc(50% - 1px),var(--muted) 50%,transparent calc(50% + 1px)); }
+.axis { height: 1.8rem; margin-top: 1rem; }
+.axis i,.bar i { position: absolute; background: var(--accent); top: 45%; height: 10%; }
+.axis i:after { content: ''; position:absolute; left:var(--dot); top:50%; transform:translate(-50%,-50%); background:var(--accent); width: .8rem; height: .8rem; border-radius:50%; }
+.ticks { display:flex; justify-content:space-between; font-size:.8rem; }
+.bar { display:inline-block; width:55%; height:1.2rem; vertical-align:middle; margin-right: .5rem; }
+.bar i { top:25%; height:50%; }
+.matrix { overflow:auto; max-height:26rem; }
+.lab .matrix table { margin:0; border-collapse:separate; border-spacing:0; }
+.matrix td,.matrix th { text-align:center; padding:.12rem; border:0; border-bottom:1px solid var(--soft); }
+.matrix th { min-width: 4rem; font-size:.8rem; position:sticky; background:var(--paper); }
+.matrix th:first-child { left:0; z-index:1; min-width:5rem; }
+.matrix thead th { top:0; z-index:2; }
+.matrix thead th:first-child { z-index:3; }
+.matrix button { width:100%; min-width:44px; border:0; }
+.matrix [data-code="0"] { color:var(--accent); background:#f0e3dc; }
+.matrix [data-code="3"] { background:#e3e3df; }
+.lab button:hover,.lab button[aria-pressed=true] { background:var(--accent); color:white; }
+#evidence { min-height:4rem; color:var(--accent); }
+@media print {
+  body.studio > :not(main), main > :not(.lab), .lab > :not(#part5), #visit button { display:none; }
+  .lab #part5 { padding:0; }
+  .lab label { flex-basis:45%; }
+  .lab select { appearance:none; border:none; }
+}
