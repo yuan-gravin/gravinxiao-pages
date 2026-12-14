@@ -30,24 +30,36 @@
 <meta name="twitter:description" content="肖广源的研究札记、算力基建拆解、公共经济观察与田野随笔专栏。">
 <meta name="twitter:image" content="https://gravinxiao.com/share/zh-notes.png">
 <meta name="twitter:image:alt" content="研究札记与田野随笔 | 肖广源 · Gravin Xiao">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://gravinxiao.com/about/#person", "name": "肖广源", "alternateName": ["Gravin Xiao", "gravinxiao", "Guangyuan Xiao"], "url": "https://gravinxiao.com/", "image": "https://gravinxiao.com/portrait.jpg", "sameAs": ["https://www.linkedin.com/in/guangyuan-xiao/"], "knowsAbout": ["REITs", "Real estate investment", "Property valuation", "Asset management", "AI infrastructure", "AI-native research workflows", "Public economics"]}, {"@type": "WebPage", "url": "https://gravinxiao.com/notes/", "name": "研究札记与田野随笔 | 肖广源 · Gravin Xiao", "description": "肖广源的研究札记、算力基建拆解、公共经济观察与田野随笔专栏。", "image": "https://gravinxiao.com/share/zh-notes.png", "inLanguage": "zh-CN", "author": {"@id": "https://gravinxiao.com/about/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://gravinxiao.com/"}, {"@type": "ListItem", "position": 2, "name": "研究札记与田野随笔", "item": "https://gravinxiao.com/notes/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://gravinxiao.com/about/#person", "name": "肖广源", "alternateName": ["Gravin Xiao", "gravinxiao", "Guangyuan Xiao"], "url": "https://gravinxiao.com/", "image": "https://gravinxiao.com/portrait.jpg", "sameAs": ["https://www.linkedin.com/in/guangyuan-xiao/", "https://github.com/yuan-gravin"], "affiliation": {"@type": "CollegeOrUniversity", "name": "上海财经大学", "url": "https://www.sufe.edu.cn/"}, "description": "上海财经大学财政学本科生", "knowsAbout": ["REITs", "Real estate investment", "Property valuation", "Asset management", "AI infrastructure", "AI-native research workflows", "Public economics"]}, {"@type": "WebPage", "url": "https://gravinxiao.com/notes/", "name": "研究札记与田野随笔 | 肖广源 · Gravin Xiao", "description": "肖广源的研究札记、算力基建拆解、公共经济观察与田野随笔专栏。", "image": "https://gravinxiao.com/share/zh-notes.png", "inLanguage": "zh-CN", "author": {"@id": "https://gravinxiao.com/about/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://gravinxiao.com/"}, {"@type": "ListItem", "position": 2, "name": "研究札记与田野随笔", "item": "https://gravinxiao.com/notes/"}]}]}</script>
 <script async src="../analytics.js?v=2ef99222ce4c"></script>
+<script>
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const link of document.links) {
+      const href = link.getAttribute('href');
+      if (link.protocol === 'file:' && href && !href.startsWith('#') && link.pathname.endsWith('/')) {
+        link.pathname += 'index.html';
+      }
+    }
+  });
+}
+</script>
 <!-- /search metadata --></head>
 <body class="studio">
 <div class="reading-line" aria-hidden="true"></div>
 <a class="skip" href="#main">跳到正文</a>
 <header>
   <div class="wrap top">
-    <a class="wordmark" href="../index.html">肖广源 · Gravin Xiao</a>
+    <a class="wordmark" href="../">肖广源 · Gravin Xiao</a>
     <nav aria-label="主导航">
-      <a href="../index.html">首页</a>
-      <a href="../research/index.html">研究档案</a>
-      <a href="../experience/index.html">实习经历</a>
-      <a aria-current="page" href="../notes/index.html">札记与随笔</a>
-      <a href="../about/index.html">关于我</a>
-      <a href="../honors/index.html">荣誉与实践</a>
+      <a href="../">首页</a>
+      <a href="../research/">研究档案</a>
+      <a href="../experience/">实习经历</a>
+      <a aria-current="page" href="../notes/">札记与随笔</a>
+      <a href="../about/">关于我</a>
+      <a href="../honors/">荣誉与实践</a>
     </nav>
-    <a class="lang" href="../en/notes/index.html" hreflang="en" lang="en">English</a>
+    <a class="lang" href="../en/notes/" hreflang="en" lang="en">English</a>
   </div>
 </header>
 
@@ -57,9 +69,9 @@
     <p>按算力基建与 REITs、AI 商业模式、公共经济与制度观察及田野写作四条线持续整理，所有笔记均以可检验事实与反方边界收束。</p>
   </div>
 
-  <section class="notes-grid" aria-label="专栏四条主线"><article class="notes-card"><p class="kicker">研究札记 · 算力基建与 REITs</p><h2><a href="./idc-vs-aidc/index.html">数据中心 REITs 扩容：为什么先要分清 IDC 与 AIDC？</a></h2><p>公募 REITs 标的稀缺只能解释一级与二级市场的供给约束，不能替代底层资产规格判断；分析数据中心扩张，必须先区分传统通用机房（IDC）与高功率算力中心（AIDC）在功耗、冷却与租约上的分化。</p></article><article class="notes-card"><p class="kicker">研究札记 · AI 商业模式</p><h2><a href="./api-resellers/index.html">高价 GPU 中转站为什么难成长期生意？</a></h2><p>以高溢价转售大模型或算力接口的中转平台看似切中访问摩擦，实则在单位推理成本下降、上游官方直连改善、零迁移成本与平台合规清退四重挤压下，难以建立长期定价权。</p></article><article class="notes-card"><p class="kicker">公共经济随笔 · 社会保障与财政</p><h2><a href="./retirement-age-gap/index.html">法定退休年龄为何仍按性别分轨？国际比较与养老金激励视角</a></h2><p>渐进式延迟退休改革之后，男女法定退休年龄仍有 5 至 8 年差距。从国际养老金制度演变与缴费激励看，更清晰的做法是让基础退休规则保持性别中立，同时把生育与照护补偿直接绑定到真实行为。</p></article><article class="notes-card"><p class="kicker">公共经济随笔 · 家庭与制度演变</p><h2><a href="./bride-price-transition/index.html">从劳动力补偿到代际财富转移：彩礼的制度转向与周期效应</a></h2><p>彩礼并非一成不变的传统遗存，而是经历了从宗族劳动力补偿、计划时期受压制，到市场化货币化并与房产绑定的制度转向；判断其经济性质，关键不在名义金额，而在资金最终流向与婚姻风险分担。</p></article><article class="notes-card"><p class="kicker">公共经济随笔 · 福利政策与边界</p><h2><a href="./means-testing-boundaries/index.html">资助认定该识别“有多困难”，还是“是否值得”？</a></h2><p>公共资助与困难认定引入消费行为审核并不违背经济学直觉，但一旦从“验证支付能力”滑向对私人消费偏好的“道德资格审查”，政策工具就会偏离精准救助的初衷。</p></article><article class="notes-card"><p class="kicker">田野随笔 · 2025 上财千村调查三等奖</p><h2><a href="../research/shimen/index.html">石门村：绿水青山与金色田园</a></h2><p>以江西婺源石门村入户见闻为素材，记录政策文本之外的村庄日常与地方产业变化。</p></article></section>
+  <section class="notes-grid" aria-label="专栏四条主线"><article class="notes-card"><p class="kicker">研究札记 · 算力基建与 REITs</p><h2><a href="./idc-vs-aidc/">数据中心 REITs 扩容：为什么先要分清 IDC 与 AIDC？</a></h2><p>公募 REITs 标的稀缺只能解释一级与二级市场的供给约束，不能替代底层资产规格判断；分析数据中心扩张，必须先区分传统通用机房（IDC）与高功率算力中心（AIDC）在功耗、冷却与租约上的分化。</p></article><article class="notes-card"><p class="kicker">研究札记 · AI 商业模式</p><h2><a href="./api-resellers/">高价 GPU 中转站为什么难成长期生意？</a></h2><p>以高溢价转售大模型或算力接口的中转平台看似切中访问摩擦，实则在单位推理成本下降、上游官方直连改善、零迁移成本与平台合规清退四重挤压下，难以建立长期定价权。</p></article><article class="notes-card"><p class="kicker">公共经济随笔 · 社会保障与财政</p><h2><a href="./retirement-age-gap/">法定退休年龄为何仍按性别分轨？国际比较与养老金激励视角</a></h2><p>渐进式延迟退休改革之后，男女法定退休年龄仍有 5 至 8 年差距。从国际养老金制度演变与缴费激励看，更清晰的做法是让基础退休规则保持性别中立，同时把生育与照护补偿直接绑定到真实行为。</p></article><article class="notes-card"><p class="kicker">公共经济随笔 · 家庭与制度演变</p><h2><a href="./bride-price-transition/">从劳动力补偿到代际财富转移：彩礼的制度转向与周期效应</a></h2><p>彩礼并非一成不变的传统遗存，而是经历了从宗族劳动力补偿、计划时期受压制，到市场化货币化并与房产绑定的制度转向；判断其经济性质，关键不在名义金额，而在资金最终流向与婚姻风险分担。</p></article><article class="notes-card"><p class="kicker">公共经济随笔 · 福利政策与边界</p><h2><a href="./means-testing-boundaries/">资助认定该识别“有多困难”，还是“是否值得”？</a></h2><p>公共资助与困难认定引入消费行为审核并不违背经济学直觉，但一旦从“验证支付能力”滑向对私人消费偏好的“道德资格审查”，政策工具就会偏离精准救助的初衷。</p></article><article class="notes-card"><p class="kicker">田野随笔 · 2025 上财千村调查三等奖</p><h2><a href="../research/shimen/">石门村：绿水青山与金色田园</a></h2><p>以江西婺源石门村入户见闻为素材，记录政策文本之外的村庄日常与地方产业变化。</p></article></section>
 
-  <p class="pad"><a href="../index.html">回到首页</a> · <a href="../research/index.html">查看研究档案</a></p>
+  <p class="pad"><a href="../">回到首页</a> · <a href="../research/">查看研究档案</a></p>
 </main>
 
 <footer class="wrap footer">
