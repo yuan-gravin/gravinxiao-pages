@@ -24,7 +24,7 @@
       if (a.origin !== location.origin) return;
       if (a.pathname === '/resume.pdf') return count('resume-zh');
       if (a.pathname === '/resume-en.pdf') return count('resume-en');
-      if (a.matches('.folio-language, .lang')) return count(a.hreflang === 'en' ? 'switch-en' : 'switch-zh');
+      if (a.matches('.folio-language, .lang, .mast-lang')) return count(a.hreflang === 'en' ? 'switch-en' : 'switch-zh');
       const research = a.pathname.match(/^\/(?:en\/)?research\/([a-z-]+)\/(?:index\.html)?$/);
       if (research && a.pathname !== location.pathname) {
         const section = ['#range', '#jiangsu'].includes(a.hash) ? '-' + a.hash.slice(1) : '';

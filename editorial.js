@@ -76,7 +76,7 @@
   }
 
   // 3b. Scroll-spy nav highlight
-  const navLinks = [...document.querySelectorAll('.folio-nav nav a[href^="#"]')];
+  const navLinks = [...document.querySelectorAll('.mast .folio-menu nav a[href^="#"]')];
   const chapters = navLinks.map((a) => document.getElementById(a.hash.slice(1)));
   let queued = false;
   function updateSpy() {
