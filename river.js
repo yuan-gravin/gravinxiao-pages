@@ -112,6 +112,7 @@ ${stops.map(([x, y, , title], i) => `<button type="button" class="pin" style="--
 
   /* #life interactive bookshelf */
   const spines = [...document.querySelectorAll('.book-spine')];
+  const noteIndex = document.querySelector('[data-book-index]');
   const noteTitle = document.querySelector('[data-book-title]');
   const noteAuthor = document.querySelector('[data-book-author]');
   const noteBody = document.querySelector('[data-book-body]');
@@ -119,25 +120,10 @@ ${stops.map(([x, y, , title], i) => `<button type="button" class="pin" style="--
     spines.forEach((btn) => {
       btn.addEventListener('click', () => {
         spines.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        if (noteIndex) noteIndex.textContent = btn.dataset.index || '';
         noteTitle.textContent = btn.dataset.title || '';
         noteAuthor.textContent = btn.dataset.author || '';
         noteBody.textContent = btn.dataset.note || '';
-      });
-    });
-  }
-
-  /* #life real photo gallery switcher */
-  const stageImg = document.querySelector('.life-stage img');
-  const stageCaption = document.querySelector('.life-stage figcaption');
-  const thumbs = [...document.querySelectorAll('.life-thumb')];
-  if (stageImg && stageCaption && thumbs.length) {
-    thumbs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        thumbs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        if (btn.dataset.src) stageImg.src = btn.dataset.src;
-        if (btn.dataset.alt) stageImg.alt = btn.dataset.alt;
-        stageImg.style.objectPosition = btn.dataset.pos || 'center center';
-        stageCaption.textContent = btn.dataset.caption || '';
       });
     });
   }
