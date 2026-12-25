@@ -1,34 +1,128 @@
 (() => {
   document.documentElement.classList.add('js');
   const lang = document.documentElement.lang;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
+  const isReduced = () => motionMedia.matches;
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-  // 1. Archive category filter
+  // 1. Archive category filter: sliding underline indicator + URL sync (?category=)
   const controls = document.querySelector('.atlas-controls');
   const buttons = [...document.querySelectorAll('.atlas-controls button')];
   const entries = [...document.querySelectorAll('.atlas-entry')];
   const count = document.querySelector('.atlas-count');
-  if (controls && entries.length && count) {
+  const ink = controls?.querySelector('.filter-ink');
+
+  if (controls && buttons.length && entries.length && count) {
     controls.hidden = false;
-    const updateCount = (visible) => {
-      count.textContent = lang === 'en'
-        ? `${visible} of ${entries.length} works shown`
-        : `显示 ${visible} / ${entries.length} 项作品`;
+    const valid = new Set(buttons.map((b) => b.dataset.kind));
+    let current = new URLSearchParams(location.search).get('category');
+    if (!valid.has(current)) current = 'all';
+
+    const syncInk = (instant = false) => {
+      if (!ink) return;
+      const wrapped = buttons.some((b) => Math.abs(b.offsetTop - buttons[0].offsetTop) > 4);
+      controls.classList.toggle('is-wrapped', wrapped);
+      if (wrapped) return;
+      const active = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || buttons[0];
+      if (instant) {
+        const prev = ink.style.transition;
+        ink.style.transition = 'none';
+        ink.style.width = `${active.offsetWidth}px`;
+        ink.style.transform = `translateX(${active.offsetLeft}px)`;
+        void ink.offsetWidth;
+        ink.style.transition = prev;
+      } else {
+        ink.style.width = `${active.offsetWidth}px`;
+        ink.style.transform = `translateX(${active.offsetLeft}px)`;
+      }
     };
-    updateCount(entries.length);
+
+    const applyFilter = (category, { pushUrl = false, animate = false } = {}) => {
+      current = valid.has(category) ? category : 'all';
+      for (const b of buttons) {
+        b.setAttribute('aria-pressed', String(b.dataset.kind === current));
+      }
+      const shown = [];
+      for (const row of entries) {
+        const hide = current !== 'all' && row.dataset.category !== current;
+        row.hidden = hide;
+        if (!hide) shown.push(row);
+      }
+      count.textContent = lang === 'en'
+        ? `${shown.length} of ${entries.length} works shown`
+        : `显示 ${shown.length} / ${entries.length} 项作品`;
+      syncInk(!animate);
+      if (animate && !isReduced() && typeof Element.prototype.animate === 'function') {
+        shown.forEach((row, i) => {
+          row.animate(
+            [{ opacity: 0.45, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 190, delay: Math.min(i * 18, 90), easing: EASE, fill: 'backwards' }
+          );
+        });
+      }
+      if (pushUrl) {
+        const url = new URL(location.href);
+        if (current === 'all') url.searchParams.delete('category');
+        else url.searchParams.set('category', current);
+        history.replaceState(null, '', url);
+      }
+    };
+
     for (const button of buttons) {
       button.addEventListener('click', () => {
-        const category = button.dataset.kind;
         if (button.getAttribute('aria-pressed') === 'true') return;
-        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-        for (const row of entries) {
-          row.hidden = category !== 'all' && row.dataset.category !== category;
-        }
-        updateCount(entries.filter((row) => !row.hidden).length);
+        applyFilter(button.dataset.kind, { pushUrl: true, animate: true });
       });
     }
+
+    applyFilter(current, { pushUrl: false, animate: false });
+    document.fonts?.ready?.then(() => syncInk(true));
+    addEventListener('resize', () => syncInk(true), { passive: true });
   }
 
+  // 2. Smooth <details> disclosure for AI pipeline audit log
+  const workflow = document.querySelector('.workflow-details');
+  if (workflow) {
+    const summary = workflow.querySelector('summary');
+    let anim = null;
+    summary?.addEventListener('click', (e) => {
+      if (isReduced() || typeof workflow.animate !== 'function') return;
+      e.preventDefault();
+      if (anim) {
+        anim.cancel();
+        anim = null;
+      }
+      workflow.style.overflow = 'hidden';
+      const startHeight = workflow.offsetHeight;
+      if (workflow.open) {
+        const endHeight = summary.offsetHeight;
+        anim = workflow.animate(
+          { height: [`${startHeight}px`, `${endHeight}px`] },
+          { duration: 200, easing: EASE }
+        );
+        anim.onfinish = () => {
+          workflow.open = false;
+          workflow.style.height = '';
+          workflow.style.overflow = '';
+          anim = null;
+        };
+      } else {
+        workflow.open = true;
+        const endHeight = workflow.offsetHeight;
+        anim = workflow.animate(
+          { height: [`${startHeight}px`, `${endHeight}px`] },
+          { duration: 220, easing: EASE }
+        );
+        anim.onfinish = () => {
+          workflow.style.height = '';
+          workflow.style.overflow = '';
+          anim = null;
+        };
+      }
+    });
+  }
+
+  // 3. Chapter menu keyboard close
   const menu = document.querySelector('.folio-menu');
   menu?.querySelector('nav').addEventListener('click', (event) => {
     if (!event.target.closest('a[href^="#"]')) return;
@@ -40,26 +134,26 @@
     menu.querySelector('summary').focus();
   });
 
-  // Optional one-shot motion. Content stays visible while waiting to enter the viewport.
-  if (!reducedMotion && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
-    const reveal = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
+  // 4. Optional one-shot reveal (content remains visible before entering viewport)
+  if (!isReduced() && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+    const reveal = new IntersectionObserver((items, observer) => {
+      for (const entry of items) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+        if (isReduced()) continue;
         entry.target.animate(
           [{ opacity: 0.78, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 300, easing: 'ease-out' }
+          { duration: 280, easing: EASE }
         );
       }
-    }, { threshold: 0.15 });
-    document.querySelectorAll('[data-reveal]').forEach((element) => reveal.observe(element));
+    }, { threshold: 0.14 });
+    document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
   }
 
-  // 3a. Single restrained Wuyuan lead photo clip-path reveal on scroll
+  // 5. Restrained Wuyuan lead photo clip-path reveal on scroll
   const fieldPhoto = document.querySelector('.field-photograph');
   if (fieldPhoto) {
-    if (reducedMotion || !('IntersectionObserver' in window)) {
+    if (isReduced() || !('IntersectionObserver' in window)) {
       fieldPhoto.classList.add('is-revealed');
     } else {
       const observer = new IntersectionObserver((items) => {
@@ -75,7 +169,7 @@
     }
   }
 
-  // 3b. Scroll-spy nav highlight
+  // 6. Scroll-spy highlight in chapter menu
   const navLinks = [...document.querySelectorAll('.mast .folio-menu nav a[href^="#"]')];
   const chapters = navLinks.map((a) => document.getElementById(a.hash.slice(1)));
   let queued = false;
@@ -102,6 +196,6 @@
     }
   }
   addEventListener('scroll', queueSpy, { passive: true });
-  addEventListener('resize', queueSpy);
+  addEventListener('resize', queueSpy, { passive: true });
   updateSpy();
 })();

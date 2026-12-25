@@ -1,8 +1,10 @@
 (() => {
   const en = document.documentElement.lang.startsWith('en');
   const tr = (zh, eng) => (en ? eng : zh);
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-  /* Hero waterfront pen sketch + interactive pins */
+  /* Hero waterfront pen sketch + interactive pins + restrained scroll parallax */
   const cover = document.querySelector('.cover');
   if (cover) {
     const art = document.createElement('div');
@@ -51,7 +53,7 @@
 
     art.innerHTML = `<svg viewBox="0 0 1774 887" aria-hidden="true">${waves}<g class="gulls" fill="#362823"><path class="wing" d="M0 0Q18 0 24 11Q37 -4 51 -3Q32 3 24 18Q15 5 0 0"/><g transform="translate(-46 27) scale(.65)"><path class="wing" style="animation-delay:-1s" d="M0 0Q18 0 24 11Q37 -4 51 -3Q32 3 24 18Q15 5 0 0"/></g></g></svg>
 <button type="button" class="guide">${tr('点开画中三处 ↘', 'Explore the sketch ↘')}</button>
-${stops.map(([x, y, , title], i) => `<button type="button" class="pin" style="--x:${x}%;--y:${y}%" aria-expanded="false" aria-controls="river-note" aria-label="${title}"><span>0${i + 1}</span></button>`).join('')}
+${stops.map(([x, y, , title], i) => `<button type="button" class="pin" style="--x:${x}%;--y:${y}%" aria-expanded="false" aria-controls="river-note" aria-label="${title}"><span>${i + 1}</span></button>`).join('')}
 <aside class="card" hidden id="river-note"><strong></strong><p></p><a></a><button type="button" aria-label="${tr('关闭', 'Close')}">×</button></aside>
 <button type="button" class="pause"></button>`;
 
@@ -81,8 +83,14 @@ ${stops.map(([x, y, , title], i) => `<button type="button" class="pin" style="--
       link.href = location.protocol === 'file:'
         ? path.replace('/#', '/index.html#').replace(/\/$/, '/index.html')
         : path;
-      link.textContent = `${cta} →`;
+      link.textContent = cta;
       card.hidden = false;
+      if (!media.matches && typeof card.animate === 'function') {
+        card.animate(
+          [{ opacity: 0.4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 190, easing: EASE }
+        );
+      }
       link.focus({ preventScroll: true });
     }
 
@@ -98,33 +106,82 @@ ${stops.map(([x, y, , title], i) => `<button type="button" class="pin" style="--
       if (!art.contains(e.target) || e.target === art) close();
     });
 
-    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    /* Subtle scroll parallax controlled by pause toggle & prefers-reduced-motion */
+    let parallaxQueued = false;
+    function updateParallax() {
+      parallaxQueued = false;
+      if (media.matches || art.classList.contains('still') || scrollY > innerHeight * 1.1) {
+        art.style.setProperty('--river-shift', '0px');
+        return;
+      }
+      const shift = Math.min(18, Math.max(0, scrollY * 0.04));
+      art.style.setProperty('--river-shift', `${shift.toFixed(1)}px`);
+    }
+    function queueParallax() {
+      if (!parallaxQueued) {
+        parallaxQueued = true;
+        requestAnimationFrame(updateParallax);
+      }
+    }
+
     function motion(off) {
       art.classList.toggle('still', off);
       pause.textContent = off ? '▷' : 'Ⅱ';
       pause.title = off ? tr('播放动效', 'Play motion') : tr('暂停动效', 'Pause motion');
       pause.setAttribute('aria-label', pause.title);
+      updateParallax();
     }
     motion(media.matches);
     media.onchange = () => motion(media.matches);
     pause.onclick = () => motion(!art.classList.contains('still'));
+    addEventListener('scroll', queueParallax, { passive: true });
   }
 
-  /* #life interactive bookshelf */
+  /* #life interactive bookshelf with keyboard nav & gentle note crossfade */
+  const shelf = document.querySelector('.bookshelf-spines');
   const spines = [...document.querySelectorAll('.book-spine')];
+  const noteCard = document.querySelector('.book-note');
   const noteIndex = document.querySelector('[data-book-index]');
   const noteTitle = document.querySelector('[data-book-title]');
   const noteAuthor = document.querySelector('[data-book-author]');
   const noteBody = document.querySelector('[data-book-body]');
+
   if (spines.length && noteTitle && noteAuthor && noteBody) {
+    const selectBook = (btn, moveFocus = false) => {
+      if (btn.getAttribute('aria-pressed') === 'true') {
+        if (moveFocus) btn.focus();
+        return;
+      }
+      spines.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (noteIndex) noteIndex.textContent = btn.dataset.index || '';
+      noteTitle.textContent = btn.dataset.title || '';
+      noteAuthor.textContent = btn.dataset.author || '';
+      noteBody.textContent = btn.dataset.note || '';
+      if (noteCard && !media.matches && typeof noteCard.animate === 'function') {
+        noteCard.animate(
+          [{ opacity: 0.42, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 190, easing: EASE }
+        );
+      }
+      if (moveFocus) btn.focus();
+    };
+
     spines.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        spines.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        if (noteIndex) noteIndex.textContent = btn.dataset.index || '';
-        noteTitle.textContent = btn.dataset.title || '';
-        noteAuthor.textContent = btn.dataset.author || '';
-        noteBody.textContent = btn.dataset.note || '';
-      });
+      btn.addEventListener('click', () => selectBook(btn));
+    });
+
+    shelf?.addEventListener('keydown', (e) => {
+      const idx = spines.indexOf(document.activeElement);
+      if (idx < 0) return;
+      let next = -1;
+      if (e.key === 'ArrowRight') next = (idx + 1) % spines.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + spines.length) % spines.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = spines.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        selectBook(spines[next], true);
+      }
     });
   }
 })();
