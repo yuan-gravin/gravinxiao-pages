@@ -9,6 +9,7 @@ const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const siteRoot = new URL('./', import.meta.url);
 const langRoot = en ? new URL('en/', siteRoot) : siteRoot;
 const EMAIL = 'gyxiaopf@gmail.com';
+const GUESTBOOK_API = 'https://gravinxiao-guestbook.vercel.app/api/messages';
 const THEME_KEY = 'gravin-theme';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -669,8 +670,9 @@ if (desk) {
 function buildPaletteItems() {
   const peer = document.querySelector('.mast-lang, .folio-language')?.getAttribute('href') || absUrl('');
   const items = [
-    // Quick Actions (4)
+    // Quick Actions (5)
     { group: tr('快捷操作', 'Actions'), title: tr('切换夜读灯 / 日光纸 (L)', 'Toggle evening reading lamp (L)'), keys: 'theme lamp dark light night', action: () => toggleLamp() },
+    { group: tr('快捷操作', 'Actions'), title: tr('过客留言 / 写一句留言', 'Guestbook / leave a note'), keys: 'guestbook message note comment 留言', href: absUrl('#guestbook') },
     { group: tr('快捷操作', 'Actions'), title: tr('切换页面语言（中文 / English）', 'Switch language (中文 / English)'), keys: 'lang language english chinese en zh', href: peer },
     { group: tr('快捷操作', 'Actions'), title: tr('下载简历 PDF', 'Download résumé PDF'), keys: 'resume cv pdf download', href: pdfUrl(), download: true },
     { group: tr('快捷操作', 'Actions'), title: tr(`复制邮箱 ${EMAIL}`, `Copy email ${EMAIL}`), keys: 'email mail contact copy gmail', action: () => copyEmail(EMAIL) },
@@ -881,3 +883,215 @@ document.addEventListener('keydown', (e) => {
     toggleLamp(document.querySelector('[data-lamp-toggle]'));
   }
 });
+
+// ============================================================================
+// 7. Public Guestbook (#guestbook) — Vercel Serverless + Private Blob
+// ============================================================================
+const gbSection = document.getElementById('guestbook');
+if (gbSection) {
+  const form = document.getElementById('gb-form');
+  const nameInput = form?.elements.namedItem('name');
+  const roleInput = form?.elements.namedItem('role');
+  const msgInput = form?.elements.namedItem('message');
+  const hpInput = form?.elements.namedItem('website');
+  const countEl = gbSection.querySelector('[data-gb-count]');
+  const totalEl = gbSection.querySelector('[data-gb-total]');
+  const submitBtn = gbSection.querySelector('[data-gb-submit]');
+  const statusEl = gbSection.querySelector('[data-gb-status]');
+  const listEl = gbSection.querySelector('[data-gb-list]');
+  const moreBtn = gbSection.querySelector('[data-gb-more]');
+
+  const GB_LINK_RE = /(?:https?:\/\/|www\.|t\.me\/|mailto:|\b[a-z0-9-]{2,}\.(?:com|cn|net|org|xyz|top|cc|vip|icu|shop|site|online|click|link|io|me|app|dev|gg|tv|info|biz|ru|su|pw)\b)/i;
+  const INITIAL_SHOW = 8;
+  let allEntries = [];
+  let expanded = false;
+  let loaded = false;
+
+  const setGbStatus = (msg, isErr = false) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('is-error', isErr);
+  };
+
+  const formatDate = (iso) => {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toISOString().slice(0, 10);
+  };
+
+  const renderGb = () => {
+    if (!listEl) return;
+    listEl.replaceChildren();
+    if (totalEl) {
+      totalEl.textContent = allEntries.length
+        ? tr(`共 ${allEntries.length} 条留言`, `${allEntries.length} ${allEntries.length === 1 ? 'note' : 'notes'}`)
+        : '';
+    }
+    if (!allEntries.length) {
+      const li = document.createElement('li');
+      li.className = 'gb-empty';
+      li.textContent = tr('还没有留言，来当第一个吧。', 'No notes yet—be the first to leave one.');
+      listEl.append(li);
+      if (moreBtn) moreBtn.hidden = true;
+      return;
+    }
+    const visible = expanded ? allEntries : allEntries.slice(0, INITIAL_SHOW);
+    for (const item of visible) {
+      const li = document.createElement('li');
+      li.className = 'gb-item';
+
+      const head = document.createElement('div');
+      head.className = 'gb-item-head';
+
+      const who = document.createElement('div');
+      who.className = 'gb-item-who';
+      const strong = document.createElement('strong');
+      strong.textContent = item.name;
+      who.append(strong);
+      if (item.role) {
+        const role = document.createElement('span');
+        role.className = 'gb-item-role';
+        role.textContent = item.role;
+        who.append(role);
+      }
+
+      const date = document.createElement('time');
+      date.className = 'gb-item-date';
+      date.dateTime = item.createdAt || '';
+      date.textContent = formatDate(item.createdAt);
+
+      head.append(who, date);
+
+      const body = document.createElement('p');
+      body.className = 'gb-item-msg';
+      body.textContent = item.message;
+
+      li.append(head, body);
+      listEl.append(li);
+    }
+    if (moreBtn) {
+      const remaining = allEntries.length - INITIAL_SHOW;
+      moreBtn.hidden = remaining <= 0;
+      moreBtn.textContent = expanded
+        ? tr('收起部分留言', 'Show fewer notes')
+        : tr(`展开其余 ${remaining} 条留言`, `Show ${remaining} more ${remaining === 1 ? 'note' : 'notes'}`);
+    }
+  };
+
+  const loadGb = async () => {
+    if (loaded) return;
+    loaded = true;
+    try {
+      const res = await fetch(GUESTBOOK_API, { mode: 'cors' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      allEntries = Array.isArray(data.entries) ? data.entries : [];
+      renderGb();
+    } catch {
+      if (listEl) {
+        listEl.replaceChildren();
+        const li = document.createElement('li');
+        li.className = 'gb-empty';
+        li.textContent = tr(
+          `留言板暂未连上，欢迎直接发邮件至 ${EMAIL}。`,
+          `Guestbook is temporarily unreachable—feel free to email ${EMAIL}.`
+        );
+        listEl.append(li);
+      }
+      if (totalEl) totalEl.textContent = '';
+    }
+  };
+
+  msgInput?.addEventListener('input', () => {
+    if (countEl) countEl.textContent = `${msgInput.value.length} / 280`;
+  });
+
+  moreBtn?.addEventListener('click', () => {
+    expanded = !expanded;
+    renderGb();
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = String(nameInput?.value || '').trim();
+    const role = String(roleInput?.value || '').trim();
+    const message = String(msgInput?.value || '').trim();
+    const website = String(hpInput?.value || '');
+
+    if (!name) {
+      setGbStatus(tr('请先填写称呼。', 'Please enter your name.'), true);
+      nameInput?.focus();
+      return;
+    }
+    if (message.length < 2) {
+      setGbStatus(tr('留言至少需要 2 个字。', 'Please write at least 2 characters.'), true);
+      msgInput?.focus();
+      return;
+    }
+    if (GB_LINK_RE.test(name) || GB_LINK_RE.test(role) || GB_LINK_RE.test(message)) {
+      setGbStatus(tr('为防垃圾广告，留言暂不支持包含网址链接。', 'Links are not allowed in guestbook notes.'), true);
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.textContent = tr('发布中…', 'Posting…');
+    }
+    setGbStatus('');
+
+    try {
+      const res = await fetch(GUESTBOOK_API, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, role, message, lang: en ? 'en' : 'zh', website }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 400 && data.error === 'NO_LINKS') {
+        setGbStatus(tr('为防垃圾广告，留言暂不支持包含网址链接。', 'Links are not allowed in guestbook notes.'), true);
+      } else if (res.status === 429) {
+        setGbStatus(tr('发得有点快，10 分钟后再试吧。', 'Too many notes—please try again in 10 minutes.'), true);
+      } else if (res.status === 409) {
+        setGbStatus(tr('这条留言已经发过啦。', 'That exact note was already posted.'), true);
+      } else if (res.status === 202) {
+        form.reset();
+        if (countEl) countEl.textContent = '0 / 280';
+      } else if (!res.ok || !data.entry) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      } else {
+        allEntries = [data.entry, ...allEntries];
+        loaded = true;
+        renderGb();
+        form.reset();
+        if (countEl) countEl.textContent = '0 / 280';
+        const okMsg = tr('留言已发布，谢谢路过！', 'Note posted—thanks for stopping by!');
+        setGbStatus(okMsg);
+        showToast(okMsg, { tone: 'success', duration: 2400 });
+      }
+    } catch {
+      setGbStatus(
+        tr(`发送失败，稍后再试或发邮件至 ${EMAIL}。`, `Could not post right now—try again or email ${EMAIL}.`),
+        true
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+        submitBtn.textContent = tr('发布留言', 'Post note');
+      }
+    }
+  });
+
+  if (location.hash === '#guestbook' || !('IntersectionObserver' in window)) {
+    loadGb();
+  } else {
+    const io = new IntersectionObserver((items) => {
+      if (items.some((it) => it.isIntersecting)) {
+        io.disconnect();
+        loadGb();
+      }
+    }, { rootMargin: '300px 0px' });
+    io.observe(gbSection);
+  }
+}

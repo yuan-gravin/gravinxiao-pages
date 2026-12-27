@@ -8,7 +8,7 @@
 <title>Guangyuan (Gravin) Xiao | REITs &amp; Real Estate Investment | SUFE</title>
 <link rel="icon" href="../favicon.ico?v=gx">
 <link rel="stylesheet" href="../fonts.css?v=b71540d7a393">
-<link rel="stylesheet" href="../editorial.css?v=98509f235fc6">
+<link rel="stylesheet" href="../editorial.css?v=f48bdca6226d">
 <script defer src="../editorial.js?v=be64e891f4e2"></script>
 
 <!-- search metadata -->
@@ -44,7 +44,7 @@ try {
 <link rel="stylesheet" href="../river.css?v=0fe5be29874c">
 <link rel="preload" as="image" href="../media/river-sketch.webp" fetchpriority="high">
 <script defer src="../river.js?v=97598f6312fd"></script>
-<script type="module" src="../interact.js?v=1dd35ca8745e"></script>
+<script type="module" src="../interact.js?v=bbc293a05d03"></script>
 <script async src="../analytics.js?v=9d5ce9941e62"></script>
 <script>
 if (location.protocol === 'file:') {
@@ -66,7 +66,7 @@ if (location.protocol === 'file:') {
    <nav aria-label="Explore"><a href="./experience/">Experience</a><a href="#ai-workflow">AI</a><a href="./research/">Research</a><a href="./notes/">Notes</a><a href="./about/">About</a><a href="./honors/">Honors</a></nav>
    <div class="mast-tools"><button type="button" class="mast-icon" data-cmdk-open aria-label="Search (Cmd+K)" title="Search (Cmd+K)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6L14 14"/></svg><span class="mast-kbd" aria-hidden="true">⌘K</span></button><button type="button" class="mast-icon" data-lamp-toggle aria-pressed="false" aria-label="Toggle evening reading lamp (L)" title="Toggle evening reading lamp (L)"><svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button><details class="folio-menu">
         <summary>Sections</summary>
-        <nav aria-label="Chapters"><a href="#experience">Experience</a><a href="#ai-workflow">AI-Native Practice</a><a href="#markets">Investment Research</a><a href="#field">Public Economics &amp; Fieldwork</a><a href="#notes">Notes &amp; Essays</a><a href="#archive">All Work</a><a href="#education">Education</a><a href="#honors">Campus &amp; Honors</a><a href="#life">Life &amp; Reading</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Chapters"><a href="#experience">Experience</a><a href="#ai-workflow">AI-Native Practice</a><a href="#markets">Investment Research</a><a href="#field">Public Economics &amp; Fieldwork</a><a href="#notes">Notes &amp; Essays</a><a href="#archive">All Work</a><a href="#education">Education</a><a href="#honors">Campus &amp; Honors</a><a href="#life">Life &amp; Reading</a><a href="#guestbook">Guestbook</a><a href="#contact">Contact</a></nav>
       </details><a class="folio-resume" href="../resume-en.pdf" download="Gravin-Xiao-resume-en.pdf" title="Updated 2026.12.14" aria-label="Download English résumé PDF (updated 2026.12.14)">Résumé <span class="download-arrow" aria-hidden="true">↓</span></a><a class="mast-lang" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></div>
    </div></header>
 
@@ -397,6 +397,52 @@ if (location.protocol === 'file:') {
           <span class="life-plate">PLATE 01</span>
         </figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="folio-section guestbook-section" id="guestbook" aria-labelledby="guestbook-title">
+  <div class="folio-frame">
+    <div class="chapter-head notes-head-row">
+      <div>
+        <h2 id="guestbook-title">Guestbook</h2>
+        <p class="folio-meta gb-sub">Leave a short note if you stopped by. Published directly; links are disabled.</p>
+      </div>
+      <span class="folio-meta gb-total" data-gb-total aria-live="polite"></span>
+    </div>
+    <div class="guestbook-grid" data-reveal>
+      <form class="gb-form" id="gb-form" novalidate>
+        <div class="gb-row">
+          <label class="gb-field">
+            <span>Name</span>
+            <input type="text" name="name" maxlength="32" required autocomplete="nickname" placeholder="Your name">
+          </label>
+          <label class="gb-field">
+            <span>From / role (optional)</span>
+            <input type="text" name="role" maxlength="40" autocomplete="organization" placeholder="e.g., alumnus / peer / reader">
+          </label>
+        </div>
+        <label class="gb-field">
+          <span class="gb-label-row">
+            <span>Message</span>
+            <span class="gb-count" data-gb-count>0 / 280</span>
+          </span>
+          <textarea name="message" rows="3" maxlength="280" required placeholder="A thought on a study, a quick hello, or anything on your mind."></textarea>
+        </label>
+        <div class="gb-hp" aria-hidden="true">
+          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="gb-actions">
+          <button type="submit" class="btn-primary" data-gb-submit>Post note</button>
+          <span class="gb-status" data-gb-status role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="gb-ledger">
+        <ol class="gb-list" data-gb-list>
+          <li class="gb-empty">Loading notes…</li>
+        </ol>
+        <button type="button" class="folio-copy gb-more" data-gb-more hidden>Show more notes</button>
+      </div>
     </div>
   </div>
 </section>

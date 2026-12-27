@@ -928,6 +928,162 @@ html[lang="zh-CN"] .chapter-head h2 {
 .honor-ledger h3 { font-size: clamp(1.05rem, 1.7vw, 1.24rem); font-weight: 550; margin: 0; }
 .honor-ledger p { color: var(--secondary); margin: 0; }
 
+/* Guestbook (#guestbook) */
+.gb-sub {
+  margin-top: 0.45rem;
+}
+.guestbook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 1.75rem clamp(1.75rem, 4.5vw, 3.6rem);
+  align-items: start;
+}
+.gb-form {
+  display: grid;
+  gap: 0.95rem;
+  padding: 1.25rem 1.3rem 1.15rem;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.gb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.8rem;
+}
+.gb-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--secondary);
+}
+.gb-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.gb-count {
+  font: 500 0.76rem/1 var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--muted);
+}
+.gb-field input,
+.gb-field textarea {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 0.95rem/1.55 var(--sans);
+  padding: 0.55rem 0.72rem;
+  transition: border-color 0.18s ease;
+}
+.gb-field textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+.gb-field input::placeholder,
+.gb-field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.82;
+}
+.gb-field input:focus-visible,
+.gb-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.gb-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.gb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+.gb-actions .btn-primary {
+  cursor: pointer;
+  border: 0;
+}
+.gb-actions .btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.gb-status {
+  font-size: 0.84rem;
+  color: var(--secondary);
+}
+.gb-status.is-error {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.gb-ledger {
+  border-top: 2px solid var(--ink);
+}
+.gb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gb-item {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  gap: 0.35rem;
+}
+.gb-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+}
+.gb-item-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.65rem;
+}
+.gb-item-who strong {
+  font: 600 0.96rem/1.35 var(--sans);
+  color: var(--ink);
+}
+.gb-item-role {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.gb-item-date {
+  font: 500 0.78rem/1.3 var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.gb-item-msg {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  line-height: 1.66;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gb-empty {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.gb-more {
+  margin-top: 0.95rem;
+}
+
 /* Footer */
 .folio-footer > .folio-frame {
   display: flex;
@@ -960,6 +1116,7 @@ html[lang="zh-CN"] .chapter-head h2 {
   .ai-pillars,
   .workflow-grid,
   .desk-grid,
+  .guestbook-grid,
   .field-reports,
   .notes-list li,
   .atlas-entry,
@@ -973,7 +1130,8 @@ html[lang="zh-CN"] .chapter-head h2 {
   html { scroll-padding-top: 4.75rem; }
   .job-ledger > li,
   .field-side,
-  .policy-spread {
+  .policy-spread,
+  .gb-row {
     grid-template-columns: minmax(0, 1fr);
   }
   .cover-actions .btn-primary,

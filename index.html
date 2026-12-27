@@ -8,7 +8,7 @@
 <title>肖广源（Gravin Xiao）｜REITs 与不动产投资研究｜上海财经大学</title>
 <link rel="icon" href="./favicon.ico?v=gx">
 <link rel="stylesheet" href="./fonts.css?v=b71540d7a393">
-<link rel="stylesheet" href="./editorial.css?v=98509f235fc6">
+<link rel="stylesheet" href="./editorial.css?v=f48bdca6226d">
 <script defer src="./editorial.js?v=be64e891f4e2"></script>
 
 <!-- search metadata -->
@@ -44,7 +44,7 @@ try {
 <link rel="stylesheet" href="./river.css?v=0fe5be29874c">
 <link rel="preload" as="image" href="./media/river-sketch.webp" fetchpriority="high">
 <script defer src="./river.js?v=97598f6312fd"></script>
-<script type="module" src="./interact.js?v=1dd35ca8745e"></script>
+<script type="module" src="./interact.js?v=bbc293a05d03"></script>
 <script async src="./analytics.js?v=9d5ce9941e62"></script>
 <script>
 if (location.protocol === 'file:') {
@@ -66,7 +66,7 @@ if (location.protocol === 'file:') {
    <nav aria-label="全站导航"><a href="./experience/">实习经历</a><a href="#ai-workflow">AI 实践</a><a href="./research/">研究档案</a><a href="./notes/">随笔</a><a href="./about/">关于我</a><a href="./honors/">荣誉与实践</a></nav>
    <div class="mast-tools"><button type="button" class="mast-icon" data-cmdk-open aria-label="全站检索 (⌘K)" title="全站检索 (⌘K)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6L14 14"/></svg><span class="mast-kbd" aria-hidden="true">⌘K</span></button><button type="button" class="mast-icon" data-lamp-toggle aria-pressed="false" aria-label="切换夜读灯 (L)" title="切换夜读灯 (L)"><svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button><details class="folio-menu">
         <summary>目录</summary>
-        <nav aria-label="章节导航"><a href="#experience">实习经历</a><a href="#ai-workflow">AI-Native 能力</a><a href="#markets">投研研究</a><a href="#field">公共经济与田野</a><a href="#notes">研究札记与随笔</a><a href="#archive">全部作品</a><a href="#education">教育经历</a><a href="#honors">校园与荣誉</a><a href="#life">生活与阅读</a><a href="#contact">联系</a></nav>
+        <nav aria-label="章节导航"><a href="#experience">实习经历</a><a href="#ai-workflow">AI-Native 能力</a><a href="#markets">投研研究</a><a href="#field">公共经济与田野</a><a href="#notes">研究札记与随笔</a><a href="#archive">全部作品</a><a href="#education">教育经历</a><a href="#honors">校园与荣誉</a><a href="#life">生活与阅读</a><a href="#guestbook">过客留言</a><a href="#contact">联系</a></nav>
       </details><a class="folio-resume" href="./resume.pdf" download="Gravin-Xiao-resume.pdf" title="更新于 2026.12.14" aria-label="下载中文简历 PDF（更新于 2026.12.14）">简历 <span class="download-arrow" aria-hidden="true">↓</span></a><a class="mast-lang" href="./en/" hreflang="en" lang="en">English</a></div>
    </div></header>
 
@@ -397,6 +397,52 @@ if (location.protocol === 'file:') {
           <span class="life-plate">原片 · 01</span>
         </figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="folio-section guestbook-section" id="guestbook" aria-labelledby="guestbook-title">
+  <div class="folio-frame">
+    <div class="chapter-head notes-head-row">
+      <div>
+        <h2 id="guestbook-title">过客留言</h2>
+        <p class="folio-meta gb-sub">欢迎顺手留一句话；提交后直接展示，不支持外链。</p>
+      </div>
+      <span class="folio-meta gb-total" data-gb-total aria-live="polite"></span>
+    </div>
+    <div class="guestbook-grid" data-reveal>
+      <form class="gb-form" id="gb-form" novalidate>
+        <div class="gb-row">
+          <label class="gb-field">
+            <span>称呼</span>
+            <input type="text" name="name" maxlength="32" required autocomplete="nickname" placeholder="怎么称呼你">
+          </label>
+          <label class="gb-field">
+            <span>身份或来源（选填）</span>
+            <input type="text" name="role" maxlength="40" autocomplete="organization" placeholder="如：同校校友 / 行业同行 / 路过">
+          </label>
+        </div>
+        <label class="gb-field">
+          <span class="gb-label-row">
+            <span>留言内容</span>
+            <span class="gb-count" data-gb-count>0 / 280</span>
+          </span>
+          <textarea name="message" rows="3" maxlength="280" required placeholder="想说点什么、对哪篇研究有想法，或者打个招呼都可以。"></textarea>
+        </label>
+        <div class="gb-hp" aria-hidden="true">
+          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="gb-actions">
+          <button type="submit" class="btn-primary" data-gb-submit>发布留言</button>
+          <span class="gb-status" data-gb-status role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="gb-ledger">
+        <ol class="gb-list" data-gb-list>
+          <li class="gb-empty">正在加载留言…</li>
+        </ol>
+        <button type="button" class="folio-copy gb-more" data-gb-more hidden>展开更多留言</button>
+      </div>
     </div>
   </div>
 </section>
