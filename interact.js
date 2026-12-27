@@ -9,7 +9,7 @@ const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const siteRoot = new URL('./', import.meta.url);
 const langRoot = en ? new URL('en/', siteRoot) : siteRoot;
 const EMAIL = 'gyxiaopf@gmail.com';
-const GUESTBOOK_API = 'https://gravinxiao-guestbook.vercel.app/api/messages';
+const GUESTBOOK_API = 'https://gb.gravinxiao.com/api/messages';
 const THEME_KEY = 'gravin-theme';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
