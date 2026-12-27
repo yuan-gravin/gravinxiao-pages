@@ -8,7 +8,7 @@
 <title>肖广源（Gravin Xiao）｜REITs 与不动产投资研究｜上海财经大学</title>
 <link rel="icon" href="./favicon.ico?v=gx">
 <link rel="stylesheet" href="./fonts.css?v=b71540d7a393">
-<link rel="stylesheet" href="./editorial.css?v=629f7f113717">
+<link rel="stylesheet" href="./editorial.css?v=98509f235fc6">
 <script defer src="./editorial.js?v=be64e891f4e2"></script>
 
 <!-- search metadata -->
@@ -32,9 +32,19 @@
 <meta name="twitter:image" content="https://gravinxiao.com/share/zh-home.png">
 <meta name="twitter:image:alt" content="肖广源（Gravin Xiao）｜REITs 与不动产投资研究｜上海财经大学">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://gravinxiao.com/about/#person", "name": "肖广源", "alternateName": ["Gravin Xiao", "gravinxiao", "Guangyuan Xiao"], "url": "https://gravinxiao.com/", "image": "https://gravinxiao.com/portrait.jpg", "sameAs": ["https://www.linkedin.com/in/guangyuan-xiao/", "https://github.com/yuan-gravin"], "affiliation": {"@type": "CollegeOrUniversity", "name": "上海财经大学", "url": "https://www.sufe.edu.cn/"}, "description": "上海财经大学财政学本科生", "knowsAbout": ["REITs", "Real estate investment", "Property valuation", "Asset management", "AI infrastructure", "AI-native research workflows", "Public economics"]}, {"@type": "WebPage", "url": "https://gravinxiao.com/", "name": "肖广源（Gravin Xiao）｜REITs 与不动产投资研究｜上海财经大学", "description": "肖广源（Gravin Xiao），上海财经大学财政学本科生，关注公募 REITs、不动产投资与资产估值。这里收录我的实习经历、投研习作、AI Native 工程实践与公共经济研究。", "image": "https://gravinxiao.com/share/zh-home.png", "inLanguage": "zh-CN", "author": {"@id": "https://gravinxiao.com/about/#person"}, "mainEntity": {"@id": "https://gravinxiao.com/about/#person"}}]}</script>
-<link rel="stylesheet" href="./river.css?v=913ad36f55d2">
+<script>
+try {
+  if (localStorage.getItem('gravin-theme') === 'lamp') {
+    document.documentElement.dataset.theme = 'lamp';
+    const mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', '#191614');
+  }
+} catch (_) {}
+</script>
+<link rel="stylesheet" href="./river.css?v=0fe5be29874c">
 <link rel="preload" as="image" href="./media/river-sketch.webp" fetchpriority="high">
 <script defer src="./river.js?v=97598f6312fd"></script>
+<script type="module" src="./interact.js?v=1dd35ca8745e"></script>
 <script async src="./analytics.js?v=9d5ce9941e62"></script>
 <script>
 if (location.protocol === 'file:') {
@@ -49,14 +59,14 @@ if (location.protocol === 'file:') {
 }
 </script>
 <!-- /search metadata --></head>
-<body class="editorial">
+<body id="top" class="editorial">
 <a class="folio-skip" href="#main">跳到正文</a>
 <header class="mast"><div class="mast-row">
    <a class="mast-name" href="./"><span>肖广源<small>Gravin Xiao</small></span></a>
    <nav aria-label="全站导航"><a href="./experience/">实习经历</a><a href="#ai-workflow">AI 实践</a><a href="./research/">研究档案</a><a href="./notes/">随笔</a><a href="./about/">关于我</a><a href="./honors/">荣誉与实践</a></nav>
-   <div class="mast-tools"><details class="folio-menu">
+   <div class="mast-tools"><button type="button" class="mast-icon" data-cmdk-open aria-label="全站检索 (⌘K)" title="全站检索 (⌘K)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6L14 14"/></svg><span class="mast-kbd" aria-hidden="true">⌘K</span></button><button type="button" class="mast-icon" data-lamp-toggle aria-pressed="false" aria-label="切换夜读灯 (L)" title="切换夜读灯 (L)"><svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button><details class="folio-menu">
         <summary>目录</summary>
-        <nav aria-label="章节导航"><a href="#experience">实习经历</a><a href="#ai-workflow">AI-Native 能力</a><a href="#markets">投研研究</a><a href="#field">公共经济与田野</a><a href="#archive">全部作品</a><a href="#education">教育经历</a><a href="#honors">校园与荣誉</a><a href="#life">生活与阅读</a><a href="#contact">联系</a></nav>
+        <nav aria-label="章节导航"><a href="#experience">实习经历</a><a href="#ai-workflow">AI-Native 能力</a><a href="#markets">投研研究</a><a href="#field">公共经济与田野</a><a href="#notes">研究札记与随笔</a><a href="#archive">全部作品</a><a href="#education">教育经历</a><a href="#honors">校园与荣誉</a><a href="#life">生活与阅读</a><a href="#contact">联系</a></nav>
       </details><a class="folio-resume" href="./resume.pdf" download="Gravin-Xiao-resume.pdf" title="更新于 2026.12.14" aria-label="下载中文简历 PDF（更新于 2026.12.14）">简历 <span class="download-arrow" aria-hidden="true">↓</span></a><a class="mast-lang" href="./en/" hreflang="en" lang="en">English</a></div>
    </div></header>
 
@@ -155,31 +165,59 @@ if (location.protocol === 'file:') {
 
 <section class="folio-section" id="markets" aria-labelledby="markets-title">
   <div class="folio-frame">
-    <div class="chapter-head">
+    <div class="chapter-head notes-head-row">
       <h2 id="markets-title">投研研究</h2>
+      <p class="folio-meta desk-caption">基线 = 2026 Q3 公开披露 · 滑块 = 模拟假设</p>
     </div>
-    <article class="reit-feature card-hit" data-reveal>
-      <div>
-        <p class="folio-meta">508056 中金普洛斯仓储物流 REIT</p>
-        <h3><a class="hit-link" href="./research/glp/">时点出租率与期间现金流为什么背离？</a></h3>
-        <p>对照 2026 Q2–Q3 季报，季末实际出租率下行 6.77 个百分点，单季可供分配金额仅小幅回落约 1.1%。出租率是季末时点快照，可供分配金额是整季流量；要穿透表象差异，需沿各园区退租与起租时间线追踪租金确认，并逐项核对分配计算表中的应收、应付及现金预留调整。</p>
+    <div class="markets-desk" id="markets-desk" data-reveal>
+      <div class="desk-tabs" role="tablist" aria-label="选择标的研究台">
+        <button type="button" role="tab" id="desk-tab-glp" aria-selected="true" aria-controls="desk-panel" data-model="glp">508056 中金普洛斯 REIT</button>
+        <button type="button" role="tab" id="desk-tab-jiangsu" aria-selected="false" aria-controls="desk-panel" data-model="jiangsu">600377.SH 宁沪高速</button>
+        <button type="button" role="tab" id="desk-tab-range" aria-selected="false" aria-controls="desk-panel" data-model="range">300442.SZ 润泽科技</button>
+        <span class="filter-ink" aria-hidden="true"></span>
       </div>
-      <dl>
-        <div><dt>期末实际出租率（−6.77 pct）</dt><dd>92.34% → 85.57%</dd></div>
-        <div><dt>单季可供分配金额（−1.1%）</dt><dd>7,244.53 → 7,163.01 万元</dd></div>
-      </dl>
-    </article>
-    <div class="field-reports" data-reveal>
-      <article class="card-hit">
-        <p class="folio-meta">600377.SH 宁沪高速</p>
-        <h3><a class="hit-link" href="./research/equity-notes/#jiangsu">剔除建造收入后，高股息资产的真实增速与现金缺口</a></h3>
-        <p>针对收费公路财报中最易失真的建造服务收入（60.92 亿元），对照年报、2026 三季报与债券募集说明书双期剔除后，前三季营收增幅由表观 18.60% 收窄至 2.07%；以经营现金流（56.15 亿元）扣减资本开支（58.71 亿元），再对照 24.68 亿元现金分红，检验扩建周期下自由现金流的实际覆盖能力。</p>
-      </article>
-      <article class="card-hit">
-        <p class="folio-meta">300442.SZ 润泽科技</p>
-        <h3><a class="hit-link" href="./research/equity-notes/#range">从重资产算力扩建到 REITs 出表，现金流何时接上？</a></h3>
-        <p>用实物资产现金流视角串联公司财报与南方润泽 REIT 披露：先剥离上年同期 REIT 处置的一次性收益干扰，再从合并现金流量表差分还原 2026 Q3 单季经营现金流（约 15.50 亿元）与资本开支（约 67.49 亿元），得出约 23% 的现金覆盖率，并聚焦新增高功率机柜计费爬坡、回款周期与 REIT 资产出表节奏。</p>
-      </article>
+      <div class="desk-grid" id="desk-panel" role="tabpanel" aria-labelledby="desk-tab-glp">
+        <div class="desk-thesis">
+          <p class="folio-meta" data-desk-code>508056.SH · 2026 Q2–Q3</p>
+          <h3 data-desk-title>时点出租率与期间现金流为什么背离？</h3>
+          <p class="desk-body" data-desk-body>对照 2026 Q2–Q3 季报，季末实际出租率下行 6.77 个百分点，单季可供分配金额仅小幅回落约 1.1%。出租率是季末时点快照，可供分配金额是整季流量；要穿透表象差异，需沿各园区退租与起租时间线追踪租金确认，并逐项核对分配计算表中的应收、应付及现金预留调整。</p>
+          <p class="desk-anchor" data-desk-anchor>基线核验：期末出租率 92.34% → 85.57%（−6.77 pct）；可供分配金额 7,244.53 → 7,163.01 万元（−1.1%）。</p>
+          <div class="desk-glossary-row">
+            <button type="button" class="desk-glossary-btn" data-glossary="snapshot-vs-flow" data-desk-glossary-btn>术语：时点 vs 期间口径 ?</button>
+            <a class="folio-inline" data-desk-link href="./research/glp/">阅读完整研究 →</a>
+          </div>
+          <nav class="desk-all-links" aria-label="全部三篇投研全文">
+            <a href="./research/glp/">中金普洛斯 REIT</a>
+            <a href="./research/equity-notes/#jiangsu">宁沪高速</a>
+            <a href="./research/equity-notes/#range">润泽科技</a>
+          </nav>
+        </div>
+        <div class="desk-model">
+          <div class="desk-model-head">
+            <span class="folio-meta" data-desk-model-tag>敏感性推演（默认等于披露值）</span>
+            <button type="button" class="desk-reset" data-desk-reset>恢复基线</button>
+          </div>
+          <div class="desk-kpis" aria-live="polite">
+            <div class="desk-kpi">
+              <span class="desk-kpi-lbl" data-kpi-label="0">次季满期现金流水位</span>
+              <span class="desk-kpi-val"><number-flow data-kpi-num="0">6,713.4</number-flow><small data-kpi-unit="0">万元</small></span>
+              <span class="desk-kpi-base" data-kpi-base="0">Q3 实际 7,163.0 万元</span>
+            </div>
+            <div class="desk-kpi desk-kpi-accent">
+              <span class="desk-kpi-lbl" data-kpi-label="1">相对 Q2 隐含变幅</span>
+              <span class="desk-kpi-val"><number-flow data-kpi-num="1">-7.33</number-flow><small data-kpi-unit="1">%</small></span>
+              <span class="desk-kpi-base" data-kpi-base="1">Q3 当季实际 −1.12%</span>
+            </div>
+          </div>
+          <div class="desk-sliders" data-desk-sliders>
+            <p class="folio-meta">启用 JavaScript 后可拖动滑块模拟不同出租率、建造收入剔除比例与机柜上架率情景。</p>
+          </div>
+          <figure class="desk-chart-wrap">
+            <svg class="desk-chart" viewBox="0 0 420 132" role="img" aria-label="披露基线与模拟情景折线对照图" data-desk-chart></svg>
+            <figcaption class="folio-meta" data-desk-chart-cap>6 季度现金流滞后指数（Q2 实际 = 100 · 直线折点为模拟假设）</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -373,10 +411,12 @@ if (location.protocol === 'file:') {
       <p class="tools-line">常用工具：Excel（现金流与 DCF 敏感性）、Stata、Python、多 Agent 投研工作流（简历更新于 2026.12.14）</p>
     </div>
     <div class="footer-actions">
-      <a class="btn-primary" href="https://www.linkedin.com/in/guangyuan-xiao/">LinkedIn</a>
+      <a class="btn-primary" href="mailto:gyxiaopf@gmail.com">gyxiaopf@gmail.com</a>
+      <button type="button" class="folio-copy" data-copy-email="gyxiaopf@gmail.com">复制邮箱</button>
+      <a class="folio-inline" href="https://www.linkedin.com/in/guangyuan-xiao/">LinkedIn</a>
       <a class="folio-inline" href="./about/">关于我</a>
       <a class="folio-inline" href="./notes/">札记与随笔</a>
-      <a class="folio-inline" href="#main">返回顶部 ↑</a>
+      <a class="folio-inline" href="#top">返回顶部 ↑</a>
     </div>
   </div>
 </footer>

@@ -86,11 +86,35 @@ body > .mast {
   color: #7d2430;
   text-decoration: none;
 }
-.mast-tools { gap: 14px; }
+.mast-tools { gap: 10px; }
+.mast-icon {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--rule, #d7cdbd);
+  border-radius: 2px;
+  font: 500 12px/1 var(--mono, monospace);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+.mast-icon:hover,
+.mast-icon:focus-visible {
+  border-color: var(--accent, #7d2430);
+  color: var(--accent, #7d2430);
+}
+.mast-icon .icon-sun { display: none; }
+html[data-theme="lamp"] .mast-icon .icon-moon { display: none; }
+html[data-theme="lamp"] .mast-icon .icon-sun { display: block; }
 .mast-tools .folio-resume {
   background: transparent;
-  color: #7d2430;
-  border: 1px solid #7d2430;
+  color: var(--accent, #7d2430);
+  border: 1px solid var(--accent, #7d2430);
   min-height: 36px;
   padding: 0 14px;
   border-radius: 2px;
@@ -99,21 +123,25 @@ body > .mast {
 }
 .mast-tools .folio-resume:hover,
 .mast-tools .folio-resume:focus-visible {
-  background: #5d1824;
-  color: #fff;
+  background: var(--accent-hover, #5d1824);
+  color: var(--paper, #fff);
 }
 .mast-tools .mast-lang,
 .mast-tools summary { font-size: 14px; }
 .mast-tools .folio-menu nav {
   top: calc(100% + 4px);
   right: 0;
-  border-top: 2px solid #7d2430;
-  background: #faf6ed;
+  border-top: 2px solid var(--accent, #7d2430);
+  background: var(--paper, #faf6ed);
   max-height: 65svh;
   overflow: auto;
 }
 .mast .folio-menu { position: relative; }
 
+@media (max-width: 1180px) {
+  .mast-kbd { display: none; }
+  .mast-icon { padding: 0 7px; }
+}
 @media (max-width: 1080px) {
   html { scroll-padding-top: 112px; }
   .mast-row {
@@ -126,30 +154,35 @@ body > .mast {
     grid-row: 2;
     grid-column: 1 / -1;
     justify-content: space-between;
-    gap: 0;
+    gap: 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .mast-row > nav::-webkit-scrollbar { display: none; }
   .mast .mast-name { font-size: 18px; }
   .mast-name small { font-size: 11px; }
   .mast-row > nav a,
   .mast-tools > a,
   .mast-tools summary { font-size: 14px; }
-  .mast-tools { gap: 10px; }
+  .mast-tools { gap: 8px; }
   .mast-tools .folio-resume { padding: 0 10px; }
-  .mast-tools .folio-menu nav { top: calc(100% + 46px); right: -110px; }
 }
 @media (max-width: 580px) {
-  .mast-row > nav a:nth-child(2) { display: none; }
-  .mast-row > nav a { font-size: 13px; }
+  .mast-row > nav { gap: 0 11px; }
+  .mast-row > nav a { font-size: 13px; flex: none; }
   .mast-tools .mast-lang,
   .mast-tools summary,
   .mast-tools .folio-resume { font-size: 12px; }
-  .mast-tools { gap: 6px; }
-  .mast-tools .folio-resume { padding: 0 7px; }
+  .mast-tools { gap: 5px; }
+  .mast-icon { min-width: 32px; min-height: 32px; padding: 0 6px; }
+  .mast-tools .folio-resume { padding: 0 7px; min-height: 32px; }
   html:lang(en) .mast-name small { display: none; }
   html:lang(en) .mast .mast-name { font-size: 16px; }
 }
 @media (max-width: 365px) {
+  .mast-row > nav { gap: 0 9px; }
   .mast-row > nav a { font-size: 12px; }
+  .mast-name small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mast-row > nav a::after { transition: none; }
@@ -420,6 +453,24 @@ html[lang^="en"] .cover h1 {
   .river .pin span { width: 27px; height: 27px; font-size: 12px; }
   .river .card { right: 4vw; bottom: 18%; }
   .river .pause { bottom: 8px; right: 8px; }
+}
+@media (max-width: 480px) {
+  .cover {
+    min-height: auto;
+    padding: 32px 0 0;
+  }
+  .river {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    aspect-ratio: 1.85;
+    margin-top: 18px;
+  }
+  .river .guide {
+    right: 4%;
+    top: 4%;
+  }
 }
 @media (max-width: 420px) {
   .cover .cover-portrait {
@@ -801,3 +852,323 @@ html[lang^="en"] .book-spine[data-book="6"] { height: 184px; }
 @media (prefers-reduced-motion: reduce) {
   .book-spine { transition: none; }
 }
+
+/* ==========================================================================
+   Command Palette (Cmd+K) & floating-ui Glossary Popover
+   ========================================================================== */
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: min(12vh, 96px) 16px 24px;
+  background: rgba(25, 22, 20, 0.44);
+  backdrop-filter: blur(4px);
+}
+.cmdk-dialog {
+  width: min(600px, 100%);
+  max-height: min(76vh, 540px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--paper, #f7f4ee);
+  color: var(--ink, #1b1917);
+  border: 1px solid var(--rule, #d6cec2);
+  border-top: 2px solid var(--accent, #7d2430);
+  border-radius: 3px;
+  box-shadow: 0 24px 60px rgba(15, 12, 10, 0.24);
+  overflow: hidden;
+}
+.cmdk-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule, #d6cec2);
+}
+.cmdk-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 15px/1.4 var(--sans, var(--body, system-ui));
+  outline: none;
+  padding: 6px 4px;
+}
+.cmdk-input::placeholder { color: var(--muted, #665f57); }
+.cmdk-esc {
+  cursor: pointer;
+  flex: none;
+  border: 1px solid var(--rule, #d6cec2);
+  background: transparent;
+  color: var(--muted, #665f57);
+  border-radius: 2px;
+  padding: 4px 8px;
+  font: 500 11px/1 var(--mono, monospace);
+}
+.cmdk-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+.cmdk-item {
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  padding: 10px 12px;
+  font: 500 14px/1.4 var(--sans, var(--body, system-ui));
+}
+.cmdk-item[aria-selected="true"],
+.cmdk-item:hover {
+  background: var(--tint, #efeae0);
+  color: var(--accent, #7d2430);
+}
+.cmdk-title { min-width: 0; overflow-wrap: anywhere; }
+.cmdk-group {
+  flex: none;
+  font: 500 11px/1.2 var(--mono, monospace);
+  color: var(--muted, #665f57);
+  white-space: nowrap;
+}
+.cmdk-empty {
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--muted, #665f57);
+  font-size: 14px;
+}
+.cmdk-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--rule, #d6cec2);
+  font: 500 11px/1.3 var(--mono, monospace);
+  color: var(--muted, #665f57);
+  background: var(--tint, #efeae0);
+}
+
+.glossary-pop {
+  position: fixed;
+  z-index: 210;
+  width: min(320px, calc(100vw - 24px));
+  padding: 12px 14px 14px;
+  background: var(--paper, #f7f4ee);
+  color: var(--ink, #1b1917);
+  border: 1px solid var(--rule, #d6cec2);
+  border-top: 2px solid var(--accent, #7d2430);
+  border-radius: 2px;
+  box-shadow: 0 14px 36px rgba(15, 12, 10, 0.2);
+}
+.glossary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.glossary-head strong {
+  font: 600 15px/1.3 var(--serif, Georgia, serif);
+}
+.glossary-close {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #665f57);
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+.glossary-pop p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--secondary, #4a453f);
+}
+
+/* ==========================================================================
+   Evening Reading Lamp Theme (Zara-inspired radial View Transition reveal)
+   ========================================================================== */
+html.lamp-transitioning::view-transition-old(root),
+html.lamp-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.lamp-transitioning::view-transition-old(root) { z-index: 1; }
+html.lamp-transitioning::view-transition-new(root) { z-index: 2; }
+
+html[data-theme="lamp"] {
+  color-scheme: dark;
+  --paper: #191614;
+  --tint: #231F1C;
+  --wash: rgba(242, 235, 224, 0.08);
+  --ink: #F2EBE0;
+  --secondary: #C8BFB3;
+  --muted: #A49A8E;
+  --rule: #3A332D;
+  --soft: #231F1C;
+  --accent: #DF7280;
+  --accent-hover: #EB939E;
+}
+html[data-theme="lamp"] body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+html[data-theme="lamp"] body > .mast {
+  background: rgba(25, 22, 20, 0.94);
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+  box-shadow: 0 2px 0 rgba(223, 114, 128, 0.16);
+}
+html[data-theme="lamp"] .mast-name small,
+html[data-theme="lamp"] .mast a:is(:hover, :focus-visible, [aria-current]),
+html[data-theme="lamp"] .cover-kicker {
+  color: var(--accent);
+}
+html[data-theme="lamp"] .mast-row > nav a::after {
+  background: var(--accent);
+}
+html[data-theme="lamp"] .mast-tools .folio-resume:hover,
+html[data-theme="lamp"] .mast-tools .folio-resume:focus-visible {
+  background: var(--accent);
+  color: #191614;
+}
+html[data-theme="lamp"] .btn-primary {
+  background: var(--accent);
+  color: #191614;
+}
+html[data-theme="lamp"] .btn-primary:hover {
+  background: var(--accent-hover);
+  color: #191614;
+}
+html[data-theme="lamp"] .btn-ghost {
+  background: rgba(25, 22, 20, 0.72);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+html[data-theme="lamp"] .btn-ghost:hover {
+  background: var(--ink);
+  color: #191614;
+}
+html[data-theme="lamp"] .folio-section > .folio-frame {
+  border-top-color: var(--rule);
+}
+html[data-theme="lamp"] .folio-menu nav {
+  background: #231f1c;
+  border-color: var(--rule);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+html[data-theme="lamp"] .folio-menu nav a {
+  color: var(--ink);
+}
+html[data-theme="lamp"] .folio-menu nav a:hover,
+html[data-theme="lamp"] .folio-menu nav a[aria-current="location"] {
+  background: rgba(242, 235, 224, 0.08);
+  color: var(--accent);
+}
+/* Evening ink-etching treatment for Shanghai waterfront pen sketch */
+html[data-theme="lamp"] .river {
+  color: var(--accent);
+}
+html[data-theme="lamp"] .river::before {
+  mix-blend-mode: screen;
+  filter: invert(1) sepia(0.28) brightness(0.92) contrast(1.06);
+  opacity: 0.88;
+}
+html[data-theme="lamp"] .river .gulls { fill: #d8cfc3; opacity: 0.22; }
+html[data-theme="lamp"] .river .wake { opacity: 0.14; }
+html[data-theme="lamp"] .river .guide {
+  background: rgba(25, 22, 20, 0.82);
+  border-bottom-color: rgba(223, 114, 128, 0.6);
+  color: var(--ink);
+}
+html[data-theme="lamp"] .pin span,
+html[data-theme="lamp"] .river .pause {
+  background: rgba(35, 31, 28, 0.94);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+html[data-theme="lamp"] .pin:is(:hover, :focus-visible, [aria-expanded="true"]) span {
+  background: var(--accent);
+  color: #191614;
+}
+html[data-theme="lamp"] .river .card {
+  background: #231f1c;
+  border-color: var(--rule);
+  border-top-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="lamp"] .river .card strong { color: var(--ink); }
+html[data-theme="lamp"] .river .card p { color: var(--secondary); }
+html[data-theme="lamp"] .river .card a { color: var(--accent); }
+html[data-theme="lamp"] .cover .cover-portrait {
+  border-color: var(--rule);
+  background: #231f1c;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="lamp"] .job-logo,
+html[data-theme="lamp"] .cover-logos img,
+html[data-theme="lamp"] .co-logo {
+  background: #f5f0e6;
+  border-color: var(--rule);
+}
+html[data-theme="lamp"] .policy-spread.card-hit:hover {
+  background: #2b2622;
+  border-color: #4f463e;
+}
+html[data-theme="lamp"] .bookshelf-plank {
+  background: linear-gradient(180deg, #4b4036 0%, #372f28 55%, #27211c 100%);
+  border-top-color: #635549;
+  border-bottom-color: #14110f;
+}
+html[data-theme="lamp"] .book-note {
+  background-color: #231f1c;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    rgba(223, 114, 128, 0.08) 27px 28px
+  );
+  border-color: var(--rule);
+  border-top-color: var(--accent);
+}
+html[data-theme="lamp"] .book-note-meta,
+html[data-theme="lamp"] .life-plate { color: var(--accent); }
+html[data-theme="lamp"] .book-note-head strong { color: var(--ink); }
+html[data-theme="lamp"] .book-note-head span { color: var(--muted); }
+html[data-theme="lamp"] .book-note-body { color: var(--secondary); }
+html[data-theme="lamp"] #life figure.life-print {
+  background: #231f1c;
+  border-color: var(--rule);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 5px #231f1c,
+    inset 0 0 0 6px rgba(223, 114, 128, 0.24);
+}
+html[data-theme="lamp"] .life-print-well {
+  border-color: var(--rule);
+  background: #14110f;
+}
+html[data-theme="lamp"] #life figure.life-print figcaption {
+  border-top-color: var(--rule);
+  color: var(--muted);
+}
+html[data-theme="lamp"] .gravin-toast {
+  background: #231f1c;
+  color: var(--ink);
+  border-color: var(--rule);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="lamp"] .gravin-toast[data-tone="success"] { --gravin-toast-accent: #7da684; }
+html[data-theme="lamp"] .gravin-toast[data-tone="warning"] { --gravin-toast-accent: #d8a657; }
+html[data-theme="lamp"] .gravin-toast[data-tone="error"] { --gravin-toast-accent: #df7280; }

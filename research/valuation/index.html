@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把租约现金流、收益法和市场可比案例放在一起，解释两种估值为何可能不同。"><title>一座产业园，怎样用两种方法估值？ | 肖广源 · Gravin Xiao</title><link rel="stylesheet" href="../../fonts.css?v=b71540d7a393"><link rel="stylesheet" href="../../styles.css?v=ae3d91996638"><script defer src="../../site.js?v=3f499a93340d"></script><link rel="icon" href="../../favicon.ico?v=gx">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把租约现金流、收益法和市场可比案例放在一起，解释两种估值为何可能不同。"><title>一座产业园，怎样用两种方法估值？ | 肖广源 · Gravin Xiao</title><link rel="stylesheet" href="../../fonts.css?v=b71540d7a393"><link rel="stylesheet" href="../../styles.css?v=4715185da436"><script defer src="../../site.js?v=3f499a93340d"></script><link rel="icon" href="../../favicon.ico?v=gx">
 <!-- search metadata -->
 <link rel="canonical" href="https://gravinxiao.com/research/valuation/">
 <link rel="alternate" hreflang="zh-CN" href="https://gravinxiao.com/research/valuation/">
@@ -20,7 +20,17 @@
 <meta name="twitter:image" content="https://gravinxiao.com/share/zh-research-valuation.png">
 <meta name="twitter:image:alt" content="一座产业园，怎样用两种方法估值？ | 肖广源 · Gravin Xiao">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://gravinxiao.com/about/#person", "name": "肖广源", "alternateName": ["Gravin Xiao", "gravinxiao", "Guangyuan Xiao"], "url": "https://gravinxiao.com/", "image": "https://gravinxiao.com/portrait.jpg", "sameAs": ["https://www.linkedin.com/in/guangyuan-xiao/", "https://github.com/yuan-gravin"], "affiliation": {"@type": "CollegeOrUniversity", "name": "上海财经大学", "url": "https://www.sufe.edu.cn/"}, "description": "上海财经大学财政学本科生", "knowsAbout": ["REITs", "Real estate investment", "Property valuation", "Asset management", "AI infrastructure", "AI-native research workflows", "Public economics"]}, {"@type": "Article", "url": "https://gravinxiao.com/research/valuation/", "name": "一座产业园，怎样用两种方法估值？ | 肖广源 · Gravin Xiao", "description": "把租约现金流、收益法和市场可比案例放在一起，解释两种估值为何可能不同。", "image": "https://gravinxiao.com/share/zh-research-valuation.png", "inLanguage": "zh-CN", "author": {"@id": "https://gravinxiao.com/about/#person"}, "headline": "一座产业园，怎样用两种方法估值？ | 肖广源 · Gravin Xiao"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://gravinxiao.com/"}, {"@type": "ListItem", "position": 2, "name": "研究档案", "item": "https://gravinxiao.com/research/"}, {"@type": "ListItem", "position": 3, "name": "一座产业园，怎样用两种方法估值？", "item": "https://gravinxiao.com/research/valuation/"}]}]}</script>
-<link rel="stylesheet" href="../../river.css?v=913ad36f55d2">
+<script>
+try {
+  if (localStorage.getItem('gravin-theme') === 'lamp') {
+    document.documentElement.dataset.theme = 'lamp';
+    const mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', '#191614');
+  }
+} catch (_) {}
+</script>
+<link rel="stylesheet" href="../../river.css?v=0fe5be29874c">
+<script type="module" src="../../interact.js?v=1dd35ca8745e"></script>
 <script async src="../../analytics.js?v=9d5ce9941e62"></script>
 <script>
 if (location.protocol === 'file:') {
@@ -37,7 +47,7 @@ if (location.protocol === 'file:') {
 <!-- /search metadata --></head><body class="studio"><div class="reading-line" aria-hidden="true"></div><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="mast-row">
    <a class="mast-name" href="../../"><span>肖广源<small>Gravin Xiao</small></span></a>
    <nav aria-label="全站导航"><a href="../../experience/">实习经历</a><a href="../../#ai-workflow">AI 实践</a><a href="../../research/" aria-current="page">研究档案</a><a href="../../notes/">随笔</a><a href="../../about/">关于我</a><a href="../../honors/">荣誉与实践</a></nav>
-   <div class="mast-tools"><a class="folio-resume" href="../../resume.pdf" download>简历 ↓</a><a class="mast-lang" href="../../en/research/valuation/" hreflang="en" lang="en">English</a></div>
+   <div class="mast-tools"><button type="button" class="mast-icon" data-cmdk-open aria-label="全站检索 (⌘K)" title="全站检索 (⌘K)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6L14 14"/></svg><span class="mast-kbd" aria-hidden="true">⌘K</span></button><button type="button" class="mast-icon" data-lamp-toggle aria-pressed="false" aria-label="切换夜读灯 (L)" title="切换夜读灯 (L)"><svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button><a class="folio-resume" href="../../resume.pdf" download>简历 ↓</a><a class="mast-lang" href="../../en/research/valuation/" hreflang="en" lang="en">English</a></div>
    </div></header><main class="wrap" id="main">
 <div class="page-head"><p class="kicker">资产评估学，小组案例</p><h1>一座产业园，怎样用两种方法估值？</h1><p>小组用租约经营资料和市场可比，分别做收益法与比较法。我负责案例界定、关键判断和报告整合，用样本可比性、租赁假设和敏感性解释两套估值为何有差异。</p></div>
 <article class="prose">

@@ -140,8 +140,30 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 h1, h2, h3 {
   font-family: var(--serif);
   line-height: 1.12;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: var(--ink);
+}
+p {
+  text-wrap: pretty;
+}
+.folio-copy {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+.folio-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .folio-meta,
@@ -471,37 +493,217 @@ html[lang="zh-CN"] .chapter-head h2 {
   margin-top: 0.5rem;
 }
 
-/* Markets: 508056 lead case & equity notes */
-.reit-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 1.25rem clamp(1.75rem, 5vw, 4rem);
-  align-items: center;
-  padding: 1.5rem 1.45rem;
+/* Markets: unified 3-company interactive cash-flow desk */
+.desk-caption {
+  margin-bottom: 0.3rem;
+}
+.markets-desk {
+  border-top: 2px solid var(--ink);
+}
+.desk-tabs {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 1.45rem;
+  border-bottom: 1px solid var(--rule);
+  width: 100%;
   margin-bottom: 1.5rem;
+}
+.desk-tabs button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0 0.1rem;
+  min-height: 46px;
+  color: var(--muted);
+  font: 500 0.94rem/1.3 var(--sans);
+  transition: color 0.18s ease;
+}
+.desk-tabs button:hover { color: var(--accent); }
+.desk-tabs button[aria-selected="true"] { color: var(--ink); }
+.desk-tabs.is-wrapped button[aria-selected="true"] { border-bottom-color: var(--accent); }
+.desk-tabs.is-wrapped .filter-ink { opacity: 0; }
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.75rem clamp(1.75rem, 4.5vw, 3.6rem);
+  align-items: start;
+}
+.desk-thesis h3 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  font-weight: 550;
+  margin: 0.3rem 0 0.7rem;
+}
+.desk-body {
+  color: var(--secondary);
+  line-height: 1.74;
+  max-inline-size: 62ch;
+}
+.desk-anchor {
+  margin-top: 0.95rem;
+  padding: 0.65rem 0.85rem;
   background: var(--tint);
   border: 1px solid var(--rule);
   border-radius: 2px;
+  font: 500 0.84rem/1.55 var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
 }
-.reit-feature.card-hit:hover { background: #e9e2d5; border-color: #c2b7a7; }
-.reit-feature h3 {
-  margin: 0.35rem 0 0.65rem;
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-weight: 550;
+.desk-glossary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.35rem;
+  margin-top: 0.8rem;
 }
-.reit-feature p:not(.folio-meta) { color: var(--secondary); }
-.reit-feature dl {
-  display: grid;
-  gap: 1.1rem;
-  padding-left: clamp(1rem, 3vw, 2rem);
-  border-left: 1px solid var(--rule);
-}
-.reit-feature dt { font: 500 0.8rem/1.4 var(--sans); color: var(--muted); }
-.reit-feature dd {
-  margin: 0.2rem 0 0;
+.desk-glossary-btn {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--accent);
+  padding: 0.25rem 0;
+  min-height: 36px;
   color: var(--accent);
-  font: 500 clamp(1.35rem, 2.4vw, 1.9rem)/1.15 var(--serif);
-  font-variant-numeric: tabular-nums;
+  font: 500 0.86rem/1.3 var(--sans);
+}
+.desk-glossary-btn:hover { color: var(--accent-hover); }
+.desk-all-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+}
+.desk-all-links a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+}
+.desk-all-links a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+.desk-model {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 1.15rem 1.25rem 1rem;
+}
+.desk-model-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+.desk-reset {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0 0.65rem;
+  min-height: 32px;
+  color: var(--ink);
+  font: 500 0.8rem/1 var(--sans);
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.desk-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+.desk-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.desk-kpi {
+  display: grid;
+  gap: 0.18rem;
+  align-content: start;
+}
+.desk-kpi-lbl {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.desk-kpi-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.22rem;
+  font: 550 clamp(1.55rem, 2.7vw, 2.15rem)/1.12 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+  text-align: start;
+}
+.desk-kpi-accent .desk-kpi-val { color: var(--accent); }
+.desk-kpi-val small {
+  font: 500 0.82rem/1 var(--sans);
+  color: var(--muted);
+}
+.desk-kpi-base {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: start;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.desk-sliders {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.9rem 0;
+}
+.desk-slider {
+  display: grid;
+  gap: 0.35rem;
+}
+.desk-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+.desk-slider-head output {
+  font: 600 0.82rem/1.2 var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.desk-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.desk-chart-wrap {
+  margin-top: 0.35rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+.desk-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart-axis { stroke: var(--rule); stroke-width: 1; }
+.chart-ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.75; }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: miter; }
+.chart-mark { fill: var(--accent); }
+.chart-mark-base { fill: var(--ink); }
+.chart-tick { font: 500 10px/1 var(--mono); fill: var(--muted); }
+.chart-val { font: 600 10px/1 var(--mono); fill: var(--ink); }
+.desk-chart-wrap figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
 }
 
 .field-reports {
@@ -509,11 +711,6 @@ html[lang="zh-CN"] .chapter-head h2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem clamp(1.5rem, 4vw, 3rem);
   padding: 0.4rem 0 1.4rem;
-}
-.field-reports > article.card-hit {
-  padding: 1rem;
-  margin: -1rem;
-  border-radius: 3px;
 }
 .field-reports h3,
 .field-side h3,
@@ -762,20 +959,13 @@ html[lang="zh-CN"] .chapter-head h2 {
   .valuation-steps,
   .ai-pillars,
   .workflow-grid,
-  .reit-feature,
+  .desk-grid,
   .field-reports,
   .notes-list li,
   .atlas-entry,
   .honor-ledger li > div {
     grid-template-columns: minmax(0, 1fr);
   }
-  .reit-feature dl {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-    padding-top: 1rem;
-  }
-  .field-reports > article.card-hit { margin: 0 -0.7rem; padding: 0.7rem; }
   .honor-ledger li { grid-template-columns: 4.6rem minmax(0, 1fr); }
 }
 
@@ -801,7 +991,13 @@ html[lang="zh-CN"] .chapter-head h2 {
   .atlas-controls button { font-size: 0.84rem; }
 }
 @media (max-width: 440px) {
-  .policy-spread dl { grid-template-columns: minmax(0, 1fr); }
+  .policy-spread dl,
+  .desk-kpis { grid-template-columns: minmax(0, 1fr); }
+  .desk-kpi-val,
+  .desk-kpi-base { justify-content: flex-start; text-align: start; }
+}
+@media (max-width: 360px) {
+  .folio-frame { width: calc(100% - 1.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
