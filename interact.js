@@ -902,6 +902,7 @@ if (gbSection) {
   const moreBtn = gbSection.querySelector('[data-gb-more]');
 
   const GB_LINK_RE = /(?:https?:\/\/|www\.|t\.me\/|mailto:|\b[a-z0-9-]{2,}\.(?:com|cn|net|org|xyz|top|cc|vip|icu|shop|site|online|click|link|io|me|app|dev|gg|tv|info|biz|ru|su|pw)\b)/i;
+  const GB_NAME_RE = /[\p{Script=Han}A-Za-z]/u;
   const INITIAL_SHOW = 8;
   let allEntries = [];
   let expanded = false;
@@ -953,6 +954,12 @@ if (gbSection) {
         role.className = 'gb-item-role';
         role.textContent = item.role;
         who.append(role);
+      }
+      if (item.featured) {
+        const badge = document.createElement('span');
+        badge.className = 'gb-badge';
+        badge.textContent = tr('精选', 'Featured');
+        who.append(badge);
       }
 
       const date = document.createElement('time');
@@ -1018,8 +1025,8 @@ if (gbSection) {
     const message = String(msgInput?.value || '').trim();
     const website = String(hpInput?.value || '');
 
-    if (!name) {
-      setGbStatus(tr('请先填写称呼。', 'Please enter your name.'), true);
+    if (!name || !GB_NAME_RE.test(name)) {
+      setGbStatus(tr('称呼需包含至少一个汉字或英文字母。', 'Please include at least one letter or Chinese character in your name.'), true);
       nameInput?.focus();
       return;
     }
@@ -1050,6 +1057,10 @@ if (gbSection) {
       const data = await res.json().catch(() => ({}));
       if (res.status === 400 && data.error === 'NO_LINKS') {
         setGbStatus(tr('为防垃圾广告，留言暂不支持包含网址链接。', 'Links are not allowed in guestbook notes.'), true);
+      } else if (res.status === 400 && data.error === 'INVALID_NAME') {
+        setGbStatus(tr('称呼需包含至少一个汉字或英文字母。', 'Please include at least one letter or Chinese character in your name.'), true);
+      } else if (res.status === 400 && data.error === 'REJECTED') {
+        setGbStatus(tr('这条留言未通过内容筛查，请调整后再试。', 'This note did not pass moderation. Please revise and retry.'), true);
       } else if (res.status === 429) {
         setGbStatus(tr('发得有点快，10 分钟后再试吧。', 'Too many notes—please try again in 10 minutes.'), true);
       } else if (res.status === 409) {
@@ -1057,10 +1068,18 @@ if (gbSection) {
       } else if (res.status === 202) {
         form.reset();
         if (countEl) countEl.textContent = '0 / 280';
+        const pendMsg = tr('已收到你的留言，将在审核后公开展示。', 'Note received—it will appear once reviewed.');
+        setGbStatus(pendMsg);
+        showToast(pendMsg, { tone: 'info', duration: 2800 });
       } else if (!res.ok || !data.entry) {
         throw new Error(data.error || `HTTP ${res.status}`);
       } else {
-        allEntries = [data.entry, ...allEntries];
+        const pinnedCount = allEntries.filter((x) => x.featured).length;
+        allEntries = [
+          ...allEntries.slice(0, pinnedCount),
+          data.entry,
+          ...allEntries.slice(pinnedCount),
+        ];
         loaded = true;
         renderGb();
         form.reset();
