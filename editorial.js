@@ -80,47 +80,127 @@
     addEventListener('resize', () => syncInk(true), { passive: true });
   }
 
-  // 2. Smooth <details> disclosure for AI pipeline audit log
-  const workflow = document.querySelector('.workflow-details');
-  if (workflow) {
-    const summary = workflow.querySelector('summary');
+  // 1b. Coursework track filter: sliding underline indicator inside collapsible .coursework-details
+  const courseDetails = document.querySelector('.coursework-details');
+  const courseControls = document.querySelector('.course-controls');
+  const courseButtons = [...document.querySelectorAll('.course-controls button')];
+  const courseItems = [...document.querySelectorAll('.course-item')];
+  const courseLedger = document.querySelector('.course-ledger');
+  const courseCount = document.querySelector('.course-count');
+  const courseInk = courseControls?.querySelector('.filter-ink');
+  let syncCourseInkFn = null;
+
+  if (courseControls && courseButtons.length && courseItems.length && courseCount) {
+    courseControls.hidden = false;
+    const validTracks = new Set(courseButtons.map((b) => b.dataset.track));
+
+    const syncCourseInk = (instant = false) => {
+      if (!courseInk) return;
+      if (courseDetails && !courseDetails.open) return;
+      const wrapped = courseButtons.some((b) => Math.abs(b.offsetTop - courseButtons[0].offsetTop) > 4);
+      courseControls.classList.toggle('is-wrapped', wrapped);
+      if (wrapped) return;
+      const active = courseButtons.find((b) => b.getAttribute('aria-pressed') === 'true') || courseButtons[0];
+      if (instant) {
+        const prev = courseInk.style.transition;
+        courseInk.style.transition = 'none';
+        courseInk.style.width = `${active.offsetWidth}px`;
+        courseInk.style.transform = `translateX(${active.offsetLeft}px)`;
+        void courseInk.offsetWidth;
+        courseInk.style.transition = prev;
+      } else {
+        courseInk.style.width = `${active.offsetWidth}px`;
+        courseInk.style.transform = `translateX(${active.offsetLeft}px)`;
+      }
+    };
+    syncCourseInkFn = syncCourseInk;
+
+    const applyTrack = (track, { animate = false } = {}) => {
+      const next = validTracks.has(track) ? track : 'all';
+      for (const b of courseButtons) {
+        b.setAttribute('aria-pressed', String(b.dataset.track === next));
+      }
+      courseLedger?.classList.toggle('is-filtered', next !== 'all');
+      const shown = [];
+      for (const row of courseItems) {
+        const hide = next !== 'all' && row.dataset.track !== next;
+        row.hidden = hide;
+        if (!hide) shown.push(row);
+      }
+      courseCount.textContent = lang === 'en'
+        ? `Showing ${shown.length} of ${courseItems.length} courses`
+        : `显示 ${shown.length} / ${courseItems.length} 门课程`;
+      syncCourseInk(!animate);
+      if (animate && !isReduced() && typeof Element.prototype.animate === 'function') {
+        shown.forEach((row, i) => {
+          row.animate(
+            [{ opacity: 0.45, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 180, delay: Math.min(i * 12, 84), easing: EASE, fill: 'backwards' }
+          );
+        });
+      }
+    };
+
+    for (const button of courseButtons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        applyTrack(button.dataset.track, { animate: true });
+      });
+    }
+
+    applyTrack('all', { animate: false });
+    courseDetails?.addEventListener('toggle', () => {
+      if (courseDetails.open) requestAnimationFrame(() => syncCourseInk(true));
+    });
+    document.fonts?.ready?.then(() => syncCourseInk(true));
+    addEventListener('resize', () => syncCourseInk(true), { passive: true });
+  }
+
+  // 2. Smooth <details> disclosure for AI pipeline audit log & coursework ledger
+  const bindSmoothDetails = (detailsEl, onAfterOpen) => {
+    if (!detailsEl) return;
+    const summary = detailsEl.querySelector('summary');
     let anim = null;
     summary?.addEventListener('click', (e) => {
-      if (isReduced() || typeof workflow.animate !== 'function') return;
+      if (isReduced() || typeof detailsEl.animate !== 'function') return;
       e.preventDefault();
       if (anim) {
         anim.cancel();
         anim = null;
       }
-      workflow.style.overflow = 'hidden';
-      const startHeight = workflow.offsetHeight;
-      if (workflow.open) {
+      detailsEl.style.overflow = 'hidden';
+      const startHeight = detailsEl.offsetHeight;
+      if (detailsEl.open) {
         const endHeight = summary.offsetHeight;
-        anim = workflow.animate(
+        anim = detailsEl.animate(
           { height: [`${startHeight}px`, `${endHeight}px`] },
           { duration: 200, easing: EASE }
         );
         anim.onfinish = () => {
-          workflow.open = false;
-          workflow.style.height = '';
-          workflow.style.overflow = '';
+          detailsEl.open = false;
+          detailsEl.style.height = '';
+          detailsEl.style.overflow = '';
           anim = null;
         };
       } else {
-        workflow.open = true;
-        const endHeight = workflow.offsetHeight;
-        anim = workflow.animate(
+        detailsEl.open = true;
+        onAfterOpen?.();
+        const endHeight = detailsEl.offsetHeight;
+        anim = detailsEl.animate(
           { height: [`${startHeight}px`, `${endHeight}px`] },
           { duration: 220, easing: EASE }
         );
         anim.onfinish = () => {
-          workflow.style.height = '';
-          workflow.style.overflow = '';
+          detailsEl.style.height = '';
+          detailsEl.style.overflow = '';
+          onAfterOpen?.();
           anim = null;
         };
       }
     });
-  }
+  };
+  bindSmoothDetails(document.querySelector('.workflow-details'));
+  bindSmoothDetails(courseDetails, () => syncCourseInkFn?.(true));
 
   // 3. Chapter menu keyboard close
   const menu = document.querySelector('.folio-menu');
